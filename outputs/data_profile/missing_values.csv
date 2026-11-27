@@ -1,0 +1,15 @@
+column,n_missing,pct_missing
+date,0,0.0
+hospital,0,0.0
+day_of_week,0,0.0
+weekend,0,0.0
+attendances,0,0.0
+ambulance_arrivals,0,0.0
+admissions,0,0.0
+beds_open,0,0.0
+beds_occupied,0,0.0
+bed_occupancy_rate,0,0.0
+patients_waiting_over_4h,0,0.0
+patients_waiting_over_12h,0,0.0
+closure_flag,0,0.0
+escalation_level,0,0.0

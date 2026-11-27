@@ -1,0 +1,20 @@
+check,passed,severity,detail
+required_columns,True,error,"missing=[], unexpected=[]"
+missing_values,True,warning,0 missing cells
+date_parsing,True,error,0 unparseable dates
+duplicate_records,True,warning,0 fully duplicated rows
+duplicate_hospital_date,True,error,0 rows share a hospital+date key
+date_continuity,True,warning,0 non-consecutive gaps: []
+hospital_identifiers,True,warning,1 hospital(s): ['Royal Hope Hospital']
+numeric_types,True,error,all operational columns numeric
+closure_flag_variation,False,warning,closure_flag values {0: 180}; constant column carries no information
+beds_open_variation,False,warning,beds_open unique values [520]
+non_negative_counts,True,error,"negative counts: {'attendances': 0, 'ambulance_arrivals': 0, 'admissions': 0, 'beds_open': 0, 'beds_occupied': 0, 'patients_waiting_over_4h': 0, 'patients_waiting_over_12h': 0}"
+occupied_not_above_open,True,warning,0 rows with beds_occupied > beds_open
+occupancy_consistency,True,warning,max |occupied/open - rate| = 0.00046
+waits_nested,True,warning,0 rows with 12h waits > 4h waits
+admissions_le_attendances,True,warning,0 rows with admissions > attendances
+ambulance_arrivals_le_attendances,True,warning,0 rows with ambulance_arrivals > attendances
+day_of_week_consistency,True,warning,0 mismatches (0 = Monday)
+weekend_consistency,True,warning,0 mismatches
+escalation_ordinal_evidence,True,info,occupancy bands per escalation level are strictly increasing and non-overlapping

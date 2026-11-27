@@ -1,0 +1,168 @@
+{
+  "project": "RH-ESCALATE AI",
+  "component": "experimental_ml",
+  "operational_status": "EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS",
+  "selected_model": "random_forest",
+  "best_evaluated_candidate": "random_forest",
+  "ml_governance": {
+    "best_evaluated_candidate": "random_forest",
+    "skill_criteria": {
+      "test_macro_f1_permutation_p_below_0.05": false,
+      "validation_balanced_accuracy_above_best_baseline": false,
+      "test_balanced_accuracy_above_best_baseline": true,
+      "selection_consistent_between_cv_and_validation": false
+    },
+    "test_permutation_p_value": 0.23438280859570215,
+    "best_candidate_by_training_cv": "hist_gradient_boosting",
+    "predictive_skill_demonstrated": false,
+    "approved_for_operational_use": false,
+    "operational_status": "EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS",
+    "approval_rationale": "Predictive skill not demonstrated: not all skill criteria were met on chronological validation/test data."
+  },
+  "model_version": "1.0.0",
+  "created_at": "2026-11-27T19:44:53",
+  "source_dataset": "Royal_Hope_Hospital_Daily_Sitrep.csv",
+  "training_date_range": [
+    "2024-11-01",
+    "2025-03-05"
+  ],
+  "validation_date_range": [
+    "2025-03-06",
+    "2025-04-01"
+  ],
+  "test_date_range": [
+    "2025-04-02",
+    "2025-04-28"
+  ],
+  "final_fit_date_range": [
+    "2024-11-01",
+    "2025-04-01"
+  ],
+  "n_observations": {
+    "train": 125,
+    "validation": 27,
+    "test": 27
+  },
+  "feature_names": [
+    "attendances",
+    "ambulance_arrivals",
+    "admissions",
+    "bed_occupancy_rate",
+    "bed_headroom",
+    "patients_waiting_over_4h",
+    "patients_waiting_over_12h",
+    "current_escalation_level",
+    "admission_rate",
+    "ambulance_share",
+    "wait_12h_share",
+    "attendances_3d_mean",
+    "attendances_7d_mean",
+    "ambulance_3d_mean",
+    "ambulance_7d_mean",
+    "occupancy_3d_mean",
+    "occupancy_7d_mean",
+    "occupancy_change_1d",
+    "occupancy_trend",
+    "wait_4h_3d_mean",
+    "wait_4h_change_1d",
+    "high_escalation_days_7d",
+    "target_day_of_week"
+  ],
+  "numeric_features": [
+    "attendances",
+    "ambulance_arrivals",
+    "admissions",
+    "bed_occupancy_rate",
+    "bed_headroom",
+    "patients_waiting_over_4h",
+    "patients_waiting_over_12h",
+    "current_escalation_level",
+    "admission_rate",
+    "ambulance_share",
+    "wait_12h_share",
+    "attendances_3d_mean",
+    "attendances_7d_mean",
+    "ambulance_3d_mean",
+    "ambulance_7d_mean",
+    "occupancy_3d_mean",
+    "occupancy_7d_mean",
+    "occupancy_change_1d",
+    "occupancy_trend",
+    "wait_4h_3d_mean",
+    "wait_4h_change_1d",
+    "high_escalation_days_7d"
+  ],
+  "categorical_features": [
+    "target_day_of_week"
+  ],
+  "target_definition": "Recorded escalation_level on target_date = prediction_date + 1 calendar day, using only data available at the end of prediction_date.",
+  "class_labels": [
+    1,
+    2,
+    3
+  ],
+  "class_ordering": "Ordinal 1 < 2 < 3, verified by non-overlapping same-day occupancy bands",
+  "hyperparameters": {
+    "model__max_depth": 6,
+    "model__min_samples_leaf": 8
+  },
+  "selection": {
+    "selected_model": "random_forest",
+    "selection_metric": "validation macro-F1 (ties: balanced accuracy, interpretability)",
+    "validation_f1_macro": 0.27985347985347986,
+    "best_baseline": "majority_class_reference",
+    "best_baseline_validation_f1_macro": 0.20512820512820515,
+    "margin_over_best_baseline": 0.07472527472527471,
+    "beats_baselines_on_validation": true
+  },
+  "validation_metrics": {
+    "accuracy": 0.2962962962962963,
+    "balanced_accuracy": 0.3148148148148148,
+    "f1_macro": 0.27985347985347986,
+    "f1_weighted": 0.29255189255189257,
+    "ordinal_mae": 0.8518518518518519,
+    "high_level_recall": 0.1111111111111111
+  },
+  "test_metrics": {
+    "accuracy": 0.48148148148148145,
+    "balanced_accuracy": 0.39999999999999997,
+    "f1_macro": 0.32679738562091504,
+    "f1_weighted": 0.38707334785766156,
+    "ordinal_mae": 0.7407407407407407,
+    "high_level_recall": 0.2
+  },
+  "test_f1_macro_permutation_p_value": 0.23438280859570215,
+  "decision_thresholds": {
+    "high": {
+      "threshold": null,
+      "f_beta": null,
+      "always_alert_f_beta": 0.7142857142857143,
+      "alert_rate": null,
+      "recall": null,
+      "precision": null,
+      "fallback": "predicted class"
+    },
+    "elevated": {
+      "threshold": null,
+      "f_beta": null,
+      "always_alert_f_beta": 0.8620689655172413,
+      "alert_rate": null,
+      "recall": null,
+      "precision": null,
+      "fallback": "predicted class"
+    },
+    "beta": 2.0,
+    "tuned_on": "validation period (model trained on training period only)"
+  },
+  "primary_dss_reference": "models/rule_engine_config.json (occupancy rule is the operational component)",
+  "shap_additivity_max_error": 4.996003610813204e-16,
+  "random_seed": 42,
+  "preprocessing": "Median imputation for numeric features (fitted on training data within the pipeline), standard scaling for logistic regression, one-hot encoding of target_day_of_week with handle_unknown='ignore'. Rolling features use trailing calendar windows per hospital.",
+  "assumptions": [
+    "Escalation levels and recommended actions are data-derived DSS guidance, not official hospital policy.",
+    "The 12h wait count is assumed to be a subset of the 4h count (consistent with data, undocumented).",
+    "closure_flag and beds_open are constant and therefore excluded as model inputs.",
+    "Thresholds assume a missed escalation is costlier than a false alert (F-beta, beta = 2).",
+    "Stress applied to every day of the record (sustained condition). Demand: attendances, ambulance arrivals and admissions scaled by the same factor (constant admission conversion); bed occupancy and waits held at observed values. Capacity: beds_open reduced; beds_occupied capped at the reduced beds_open (excess recorded as displaced_patients); occupancy and headroom recomputed. Today's escalation level re-derived with the occupancy rule engine so it stays consistent with the modified occupancy. Hypothetical model-based stress test, not an outcome forecast."
+  ]
+}

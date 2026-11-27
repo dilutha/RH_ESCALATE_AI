@@ -1,0 +1,176 @@
+evaluation_area,measure,variant,escalation_level,value,unit,note,component
+historical_distribution,days_recorded_at_level,,1,86,days,,operational_rule_engine
+historical_distribution,pct_days_recorded_at_level,,1,47.7778,%,,operational_rule_engine
+historical_distribution,days_recorded_at_level,,2,49,days,,operational_rule_engine
+historical_distribution,pct_days_recorded_at_level,,2,27.2222,%,,operational_rule_engine
+historical_distribution,days_recorded_at_level,,3,45,days,,operational_rule_engine
+historical_distribution,pct_days_recorded_at_level,,3,25,%,,operational_rule_engine
+rule_triggers,days_triggered,R1_ROUTINE,1,86,days,,operational_rule_engine
+rule_triggers,days_triggered,R2_ELEVATED,2,49,days,,operational_rule_engine
+rule_triggers,days_triggered,R3_HIGH,3,45,days,,operational_rule_engine
+rule_triggers,days_data_quality_review,,,0,days,,operational_rule_engine
+comparison_with_recorded_rule,pct_agreement_with_recorded_level,,,100,%,"Consistency check only: recorded levels are a deterministic function of same-day occupancy, so agreement does not independently validate the rule or show it improves outcomes.",operational_rule_engine
+comparison_with_recorded_rule,days_disagreeing_with_recorded_level,,,0,days,,operational_rule_engine
+boundary_uncertainty,unidentified_interval_width_pp,1_to_2,,0.192308,pp,"Cut-point lies in (0.91923, 0.92115); no observations inside.",operational_rule_engine
+boundary_uncertainty,unidentified_interval_width_pp,2_to_3,,0.192308,pp,"Cut-point lies in (0.95000, 0.95192); no observations inside.",operational_rule_engine
+boundary_uncertainty,days_in_uncertainty_zone,,,0,days,,operational_rule_engine
+alert_burden,days_high_alert,,,45,days,,operational_rule_engine
+alert_burden,pct_days_high_alert,,,25,%,,operational_rule_engine
+alert_burden,pct_days_elevated_or_high,,,52.2222,%,,operational_rule_engine
+alert_burden,high_alerts_per_week,,,1.75,alerts/week,,operational_rule_engine
+alert_burden,elevated_or_high_alerts_per_week,,,3.65556,alerts/week,,operational_rule_engine
+alert_burden,high_alert_episodes,,,36,episodes,An episode is a run of consecutive HIGH days; each onset would prompt a new management review.,operational_rule_engine
+alert_burden,mean_high_episode_length,,,1.25,days,,operational_rule_engine
+alert_burden,longest_high_episode,,,3,days,,operational_rule_engine
+alert_burden,pct_days_level_changed_from_previous_day,,,63.1285,%,High day-to-day volatility: the same-day trigger changes level on most days.,operational_rule_engine
+alert_burden,pct_days_high_alert_by_month,2024-11,,20,%,,operational_rule_engine
+alert_burden,pct_days_high_alert_by_month,2024-12,,16.129,%,,operational_rule_engine
+alert_burden,pct_days_high_alert_by_month,2025-01,,22.5806,%,,operational_rule_engine
+alert_burden,pct_days_high_alert_by_month,2025-02,,14.2857,%,,operational_rule_engine
+alert_burden,pct_days_high_alert_by_month,2025-03,,38.7097,%,,operational_rule_engine
+alert_burden,pct_days_high_alert_by_month,2025-04,,37.931,%,,operational_rule_engine
+threshold_sensitivity,pct_days_at_level,thresholds -2 pp,1,26.1111,%,,operational_rule_engine
+threshold_sensitivity,pct_days_at_level,thresholds -2 pp,2,30.5556,%,,operational_rule_engine
+threshold_sensitivity,pct_days_at_level,thresholds -2 pp,3,43.3333,%,,operational_rule_engine
+threshold_sensitivity,high_alerts_per_week,thresholds -2 pp,,3.03333,alerts/week,,operational_rule_engine
+threshold_sensitivity,pct_agreement_with_recorded_level,thresholds -2 pp,,60,%,,operational_rule_engine
+threshold_sensitivity,pct_days_at_level,thresholds -1 pp,1,36.1111,%,,operational_rule_engine
+threshold_sensitivity,pct_days_at_level,thresholds -1 pp,2,30.5556,%,,operational_rule_engine
+threshold_sensitivity,pct_days_at_level,thresholds -1 pp,3,33.3333,%,,operational_rule_engine
+threshold_sensitivity,high_alerts_per_week,thresholds -1 pp,,2.33333,alerts/week,,operational_rule_engine
+threshold_sensitivity,pct_agreement_with_recorded_level,thresholds -1 pp,,80,%,,operational_rule_engine
+threshold_sensitivity,pct_days_at_level,thresholds +0 pp,1,47.7778,%,,operational_rule_engine
+threshold_sensitivity,pct_days_at_level,thresholds +0 pp,2,27.2222,%,,operational_rule_engine
+threshold_sensitivity,pct_days_at_level,thresholds +0 pp,3,25,%,,operational_rule_engine
+threshold_sensitivity,high_alerts_per_week,thresholds +0 pp,,1.75,alerts/week,,operational_rule_engine
+threshold_sensitivity,pct_agreement_with_recorded_level,thresholds +0 pp,,100,%,"Consistency check only: recorded levels are a deterministic function of same-day occupancy, so agreement does not independently validate the rule or show it improves outcomes.",operational_rule_engine
+threshold_sensitivity,pct_days_at_level,thresholds +1 pp,1,56.6667,%,,operational_rule_engine
+threshold_sensitivity,pct_days_at_level,thresholds +1 pp,2,28.3333,%,,operational_rule_engine
+threshold_sensitivity,pct_days_at_level,thresholds +1 pp,3,15,%,,operational_rule_engine
+threshold_sensitivity,high_alerts_per_week,thresholds +1 pp,,1.05,alerts/week,,operational_rule_engine
+threshold_sensitivity,pct_agreement_with_recorded_level,thresholds +1 pp,,81.1111,%,,operational_rule_engine
+threshold_sensitivity,pct_days_at_level,thresholds +2 pp,1,66.6667,%,,operational_rule_engine
+threshold_sensitivity,pct_days_at_level,thresholds +2 pp,2,27.7778,%,,operational_rule_engine
+threshold_sensitivity,pct_days_at_level,thresholds +2 pp,3,5.55556,%,,operational_rule_engine
+threshold_sensitivity,high_alerts_per_week,thresholds +2 pp,,0.388889,alerts/week,,operational_rule_engine
+threshold_sensitivity,pct_agreement_with_recorded_level,thresholds +2 pp,,61.6667,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +0 pp,1,47.7778,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +0 pp,2,27.2222,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +0 pp,3,25,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -0 %,1,47.7778,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -0 %,2,27.2222,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -0 %,3,25,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +1 pp,1,36.1111,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +1 pp,2,32.7778,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +1 pp,3,31.1111,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -1 %,1,36.1111,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -1 %,2,32.7778,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -1 %,3,31.1111,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +2 pp,1,26.1111,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +2 pp,2,32.2222,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +2 pp,3,41.6667,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -2 %,1,27.2222,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -2 %,2,31.1111,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -2 %,3,41.6667,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +3 pp,1,7.77778,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +3 pp,2,40,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +3 pp,3,52.2222,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -3 %,1,11.6667,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -3 %,2,36.1111,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -3 %,3,52.2222,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +4 pp,1,0,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +4 pp,2,36.1111,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +4 pp,3,63.8889,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -4 %,1,2.77778,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -4 %,2,35.5556,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -4 %,3,61.6667,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +5 pp,1,0,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +5 pp,2,26.1111,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +5 pp,3,73.8889,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -5 %,1,0,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -5 %,2,27.2222,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -5 %,3,72.7778,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +6 pp,1,0,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +6 pp,2,11.6667,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +6 pp,3,88.3333,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -6 %,1,0,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -6 %,2,15,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -6 %,3,85,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +7 pp,1,0,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +7 pp,2,0.555556,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +7 pp,3,99.4444,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -7 %,1,0,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -7 %,2,2.77778,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -7 %,3,97.2222,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +8 pp,1,0,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +8 pp,2,0,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +8 pp,3,100,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -8 %,1,0,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -8 %,2,0,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -8 %,3,100,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +9 pp,1,0,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +9 pp,2,0,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +9 pp,3,100,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -9 %,1,0,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -9 %,2,0,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -9 %,3,100,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +10 pp,1,0,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +10 pp,2,0,%,,operational_rule_engine
+occupancy_increase_sensitivity,pct_days_at_level,occupancy +10 pp,3,100,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -10 %,1,0,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -10 %,2,0,%,,operational_rule_engine
+capacity_reduction_sensitivity,pct_days_at_level,capacity -10 %,3,100,%,,operational_rule_engine
+margin_to_next_level,median_beds_to_next_level,,1,11.5,beds,,operational_rule_engine
+margin_to_next_level,pct_days_within_5_beds_of_next_level,,1,24.4186,%,,operational_rule_engine
+margin_to_next_level,median_margin_to_next_threshold_pp,,1,2.096,pp,,operational_rule_engine
+margin_to_next_level,median_beds_to_next_level,,2,10,beds,,operational_rule_engine
+margin_to_next_level,pct_days_within_5_beds_of_next_level,,2,22.449,%,,operational_rule_engine
+margin_to_next_level,median_margin_to_next_threshold_pp,,2,1.731,pp,,operational_rule_engine
+capacity_reduction_to_transition,min_beds_closed_to_reach_level_2,,2,1,beds,Occupied beds held constant; computed over days below the target level.,operational_rule_engine
+capacity_reduction_to_transition,median_beds_closed_to_reach_level_2,,2,12.5,beds,Occupied beds held constant; computed over days below the target level.,operational_rule_engine
+capacity_reduction_to_transition,max_beds_closed_to_reach_level_2,,2,23,beds,Occupied beds held constant; computed over days below the target level.,operational_rule_engine
+capacity_reduction_to_transition,median_pct_capacity_cut_to_reach_level_2,,2,2.40385,%,,operational_rule_engine
+capacity_reduction_to_transition,min_beds_closed_to_reach_level_3,,3,1,beds,Occupied beds held constant; computed over days below the target level.,operational_rule_engine
+capacity_reduction_to_transition,median_beds_closed_to_reach_level_3,,3,22,beds,Occupied beds held constant; computed over days below the target level.,operational_rule_engine
+capacity_reduction_to_transition,max_beds_closed_to_reach_level_3,,3,38,beds,Occupied beds held constant; computed over days below the target level.,operational_rule_engine
+capacity_reduction_to_transition,median_pct_capacity_cut_to_reach_level_3,,3,4.23077,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S0,1,47.7778,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S0,2,27.2222,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S0,3,25,%,,operational_rule_engine
+scenario_summary,pct_days_escalated_vs_baseline,S0,,0,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S1_02,1,26.1111,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S1_02,2,32.2222,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S1_02,3,41.6667,%,,operational_rule_engine
+scenario_summary,pct_days_escalated_vs_baseline,S1_02,,38.3333,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S1_05,1,0,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S1_05,2,26.1111,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S1_05,3,73.8889,%,,operational_rule_engine
+scenario_summary,pct_days_escalated_vs_baseline,S1_05,,75,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S1_10,1,0,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S1_10,2,0,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S1_10,3,100,%,,operational_rule_engine
+scenario_summary,pct_days_escalated_vs_baseline,S1_10,,75,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S2_02,1,27.2222,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S2_02,2,31.1111,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S2_02,3,41.6667,%,,operational_rule_engine
+scenario_summary,pct_days_escalated_vs_baseline,S2_02,,37.2222,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S2_05,1,0,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S2_05,2,27.2222,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S2_05,3,72.7778,%,,operational_rule_engine
+scenario_summary,pct_days_escalated_vs_baseline,S2_05,,75,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S2_10,1,0,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S2_10,2,0,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S2_10,3,100,%,,operational_rule_engine
+scenario_summary,pct_days_escalated_vs_baseline,S2_10,,75,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S3_02_02,1,2.7778,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S3_02_02,2,35.5556,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S3_02_02,3,61.6667,%,,operational_rule_engine
+scenario_summary,pct_days_escalated_vs_baseline,S3_02_02,,72.2222,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S3_05_05,1,0,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S3_05_05,2,0,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S3_05_05,3,100,%,,operational_rule_engine
+scenario_summary,pct_days_escalated_vs_baseline,S3_05_05,,75,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S3_10_10,1,0,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S3_10_10,2,0,%,,operational_rule_engine
+scenario_summary,pct_days_at_level,S3_10_10,3,100,%,,operational_rule_engine
+scenario_summary,pct_days_escalated_vs_baseline,S3_10_10,,75,%,,operational_rule_engine

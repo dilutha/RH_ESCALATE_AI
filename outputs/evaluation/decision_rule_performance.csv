@@ -1,0 +1,5 @@
+advisory_tier,n_observations,n_events,n_alerts,recall,precision,false_alert_rate,missed_events,dataset
+HIGH,27,9,4,0.1111111111111111,0.25,0.16666666666666666,8,validation
+ELEVATED_OR_HIGH,27,15,19,0.7333333333333333,0.5789473684210527,0.6666666666666666,4,validation
+HIGH,27,10,2,0.2,1.0,0.0,8,test
+ELEVATED_OR_HIGH,27,16,4,0.25,1.0,0.0,12,test

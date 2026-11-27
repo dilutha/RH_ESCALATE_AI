@@ -1,0 +1,53 @@
+{
+  "component": "operational_rule_engine",
+  "status": "Primary operational DSS component (advisory; human decision retained)",
+  "rules": [
+    {
+      "rule_id": "R1_ROUTINE",
+      "escalation_level": 1,
+      "lower_exclusive": null,
+      "upper_inclusive": 0.92,
+      "advisory_status": "ROUTINE",
+      "recommendation": "Continue routine operational monitoring of bed occupancy and ED flow."
+    },
+    {
+      "rule_id": "R2_ELEVATED",
+      "escalation_level": 2,
+      "lower_exclusive": 0.92,
+      "upper_inclusive": 0.95,
+      "advisory_status": "ELEVATED",
+      "recommendation": "Review operational demand and available bed capacity; prioritise discharges and patient flow actions."
+    },
+    {
+      "rule_id": "R3_HIGH",
+      "escalation_level": 3,
+      "lower_exclusive": 0.95,
+      "upper_inclusive": null,
+      "advisory_status": "HIGH",
+      "recommendation": "Request a management escalation review; confirm escalation readiness and capacity plans."
+    }
+  ],
+  "data_quality_rule": "R0_DATA_QUALITY",
+  "occupancy_definition": "beds_occupied / beds_open (unrounded; reported 3-dp rate used only if bed counts are missing)",
+  "historical_boundaries": [
+    {
+      "transition": "1_to_2",
+      "lower_level": 1,
+      "upper_level": 2,
+      "highest_observed_lower_level_occupancy": 0.9192307692307692,
+      "lowest_observed_upper_level_occupancy": 0.9211538461538461,
+      "uncertainty_interval_width_pp": 0.19230769230769162
+    },
+    {
+      "transition": "2_to_3",
+      "lower_level": 2,
+      "upper_level": 3,
+      "highest_observed_lower_level_occupancy": 0.95,
+      "lowest_observed_upper_level_occupancy": 0.9519230769230769,
+      "uncertainty_interval_width_pp": 0.19230769230769162
+    }
+  ],
+  "agreement_with_recorded_levels": 1.0,
+  "agreement_caveat": "Recorded levels are a deterministic function of same-day occupancy; agreement is a consistency check and does not validate decision-policy effectiveness.",
+  "waiting_time_role": "Context only (historical percentiles); waits do not change the rule classification."
+}

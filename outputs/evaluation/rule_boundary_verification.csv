@@ -1,0 +1,3 @@
+transition,lower_level,upper_level,highest_observed_lower_level_occupancy,lowest_observed_upper_level_occupancy,uncertainty_interval_width_pp
+1_to_2,1,2,0.9192307692307692,0.9211538461538461,0.19230769230769162
+2_to_3,2,3,0.95,0.9519230769230769,0.19230769230769162

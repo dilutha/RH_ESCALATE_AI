@@ -1,0 +1,272 @@
+file,component,column,dtype,description
+operational_data.csv,shared,date,datetime64[us],Operational reporting date
+operational_data.csv,shared,hospital,str,Hospital identifier
+operational_data.csv,shared,day_name,str,Day name of `date`
+operational_data.csv,shared,month,str,Calendar month (YYYY-MM)
+operational_data.csv,shared,day_of_week,int64,Day of week of `date` (0 = Monday)
+operational_data.csv,shared,weekend,int64,1 if Saturday/Sunday
+operational_data.csv,shared,attendances,int64,ED attendances
+operational_data.csv,shared,ambulance_arrivals,int64,Ambulance arrivals
+operational_data.csv,shared,admissions,int64,Admissions
+operational_data.csv,shared,beds_open,int64,Beds open
+operational_data.csv,shared,beds_occupied,int64,Beds occupied
+operational_data.csv,shared,bed_occupancy_rate,float64,beds_occupied / beds_open (proportion 0-1)
+operational_data.csv,shared,bed_headroom,int64,beds_open - beds_occupied
+operational_data.csv,shared,patients_waiting_over_4h,int64,Patients waiting over 4 hours
+operational_data.csv,shared,patients_waiting_over_12h,int64,Patients waiting over 12 hours
+operational_data.csv,shared,closure_flag,int64,A&E closure indicator (only 0 observed)
+operational_data.csv,shared,escalation_level,int64,"Recorded escalation level (1-3, ordinal)"
+operational_data.csv,shared,admission_rate,float64,admissions / attendances
+operational_data.csv,shared,ambulance_share,float64,ambulance_arrivals / attendances
+operational_data.csv,shared,wait_12h_share,float64,patients_waiting_over_12h / patients_waiting_over_4h
+operational_data.csv,shared,attendances_7d_mean,float64,Trailing 7-day mean of attendances (including the current day)
+operational_data.csv,shared,occupancy_7d_mean,float64,Trailing 7-day mean of bed occupancy rate (including the current day)
+operational_data.csv,shared,next_day_escalation,Int64,Recorded escalation level on the following calendar day (blank if unavailable)
+operational_data.csv,shared,rule_escalation_level,int64,Escalation level assigned by the occupancy rule (blank if data quality review)
+operational_data.csv,shared,period,str,"Chronological partition: train, validation, test or forecast"
+rule_based_triggers.csv,operational_rule_engine,date,datetime64[us],Operational reporting date
+rule_based_triggers.csv,operational_rule_engine,hospital,str,Hospital identifier
+rule_based_triggers.csv,operational_rule_engine,beds_open,int64,Beds open
+rule_based_triggers.csv,operational_rule_engine,beds_occupied,int64,Beds occupied
+rule_based_triggers.csv,operational_rule_engine,reported_occupancy_rate,float64,Occupancy rate as reported in the source (rounded to 3 dp)
+rule_based_triggers.csv,operational_rule_engine,occupancy_rate,float64,"Occupancy used by the rule: beds_occupied / beds_open, unrounded"
+rule_based_triggers.csv,operational_rule_engine,occupancy_source,object,Which inputs produced occupancy_rate
+rule_based_triggers.csv,operational_rule_engine,data_quality_status,str,"VALID, or the list of missing/invalid critical inputs"
+rule_based_triggers.csv,operational_rule_engine,data_quality_issues,str,Details of errors/warnings found in the inputs (blank if none)
+rule_based_triggers.csv,operational_rule_engine,patients_waiting_over_4h,int64,Patients waiting over 4 hours
+rule_based_triggers.csv,operational_rule_engine,wait_4h_historical_percentile,float64,Percentile of 4h waits within the historical record (context only)
+rule_based_triggers.csv,operational_rule_engine,patients_waiting_over_12h,int64,Patients waiting over 12 hours
+rule_based_triggers.csv,operational_rule_engine,wait_12h_historical_percentile,float64,Percentile of 12h waits within the historical record (context only)
+rule_based_triggers.csv,operational_rule_engine,rule_id,str,Identifier of the rule that fired (R0 = data quality rule)
+rule_based_triggers.csv,operational_rule_engine,rule_escalation_level,Int64,Escalation level assigned by the occupancy rule (blank if data quality review)
+rule_based_triggers.csv,operational_rule_engine,lower_threshold,float64,Exclusive lower occupancy threshold of the rule that fired
+rule_based_triggers.csv,operational_rule_engine,upper_threshold,float64,Inclusive upper occupancy threshold of the rule that fired
+rule_based_triggers.csv,operational_rule_engine,threshold_applied,str,Readable condition satisfied by the occupancy
+rule_based_triggers.csv,operational_rule_engine,advisory_status,str,ROUTINE / ELEVATED / HIGH / DATA QUALITY REVIEW
+rule_based_triggers.csv,operational_rule_engine,recommendation,str,"Proposed management recommendation (DSS guidance, not official policy)"
+rule_based_triggers.csv,operational_rule_engine,margin_above_lower_threshold_pp,float64,"Occupancy minus lower threshold, percentage points"
+rule_based_triggers.csv,operational_rule_engine,margin_to_next_threshold_pp,float64,"Upper threshold minus occupancy, percentage points"
+rule_based_triggers.csv,operational_rule_engine,beds_to_level_2,float64,Additional occupied beds needed to reach level 2 (0 if already at or above)
+rule_based_triggers.csv,operational_rule_engine,capacity_cut_beds_to_level_2,float64,Beds that would have to close (occupied held constant) to reach level 2
+rule_based_triggers.csv,operational_rule_engine,beds_to_level_3,float64,Additional occupied beds needed to reach level 3 (0 if already at level 3)
+rule_based_triggers.csv,operational_rule_engine,capacity_cut_beds_to_level_3,float64,Beds that would have to close (occupied held constant) to reach level 3
+rule_based_triggers.csv,operational_rule_engine,in_boundary_uncertainty_zone,bool,Occupancy lies in an interval where the historical data do not identify the cut-point
+rule_based_triggers.csv,operational_rule_engine,rule_explanation,str,Plain-language explanation of the occupancy value and threshold that produced the level
+rule_based_triggers.csv,operational_rule_engine,component,str,operational_rule_engine (primary DSS) or experimental_ml
+rule_based_triggers.csv,operational_rule_engine,recorded_escalation_level,int64,Escalation level recorded in the source data
+rule_based_triggers.csv,operational_rule_engine,agrees_with_recorded_level,boolean,"Rule level equals recorded level (consistency check, not validation)"
+rule_thresholds.csv,operational_rule_engine,rule_id,str,Identifier of the rule that fired (R0 = data quality rule)
+rule_thresholds.csv,operational_rule_engine,escalation_level,float64,"Recorded escalation level (1-3, ordinal)"
+rule_thresholds.csv,operational_rule_engine,advisory_status,str,ROUTINE / ELEVATED / HIGH / DATA QUALITY REVIEW
+rule_thresholds.csv,operational_rule_engine,recommendation,str,"Proposed management recommendation (DSS guidance, not official policy)"
+rule_thresholds.csv,operational_rule_engine,lower_threshold_exclusive,float64,Rule applies when occupancy is strictly above this value
+rule_thresholds.csv,operational_rule_engine,upper_threshold_inclusive,float64,Rule applies when occupancy is at or below this value
+rule_thresholds.csv,operational_rule_engine,condition,str,Readable rule condition
+rule_thresholds.csv,operational_rule_engine,rule_source,str,Origin and status of the rule
+rule_thresholds.csv,operational_rule_engine,component,str,operational_rule_engine (primary DSS) or experimental_ml
+rule_thresholds.csv,operational_rule_engine,historical_interval_low,float64,Highest occupancy observed at the level below this rule
+rule_thresholds.csv,operational_rule_engine,historical_interval_high,float64,Lowest occupancy observed at this rule's level
+rule_thresholds.csv,operational_rule_engine,threshold_consistent_with_history,object,Threshold separates every historical observation correctly
+rule_scenario_results.csv,operational_rule_engine,scenario_id,str,Scenario identifier
+rule_scenario_results.csv,operational_rule_engine,scenario_group,str,"S0 baseline, S1 demand surge, S2 capacity reduction, S3 combined"
+rule_scenario_results.csv,operational_rule_engine,scenario_name,str,Readable scenario name
+rule_scenario_results.csv,operational_rule_engine,occupancy_increase_pp,int64,"Occupied beds added, in percentage points of the day's original capacity"
+rule_scenario_results.csv,operational_rule_engine,capacity_reduction_pct,int64,Percentage of beds_open removed (occupied beds held constant)
+rule_scenario_results.csv,operational_rule_engine,date,datetime64[us],Operational reporting date
+rule_scenario_results.csv,operational_rule_engine,hospital,str,Hospital identifier
+rule_scenario_results.csv,operational_rule_engine,original_beds_occupied,int64,Historical beds occupied
+rule_scenario_results.csv,operational_rule_engine,original_beds_open,int64,Historical beds open
+rule_scenario_results.csv,operational_rule_engine,original_occupancy,float64,Historical occupancy (beds_occupied / beds_open)
+rule_scenario_results.csv,operational_rule_engine,scenario_beds_occupied,int64,Scenario value of Beds occupied
+rule_scenario_results.csv,operational_rule_engine,scenario_beds_open,int64,Scenario value of Beds open
+rule_scenario_results.csv,operational_rule_engine,scenario_occupancy,float64,Scenario value of occupancy
+rule_scenario_results.csv,operational_rule_engine,capacity_shortfall_beds,int64,Scenario occupied beds exceeding scenario beds open (0 if within capacity)
+rule_scenario_results.csv,operational_rule_engine,original_recorded_escalation_level,int64,Escalation level recorded in the source data
+rule_scenario_results.csv,operational_rule_engine,original_rule_escalation_level,Int64,Rule level under historical conditions
+rule_scenario_results.csv,operational_rule_engine,scenario_rule_escalation_level,Int64,Scenario value of Escalation level assigned by the occupancy rule (blank if data quality review)
+rule_scenario_results.csv,operational_rule_engine,scenario_rule_id,str,Scenario value of Identifier of the rule that fired (R0 = data quality rule)
+rule_scenario_results.csv,operational_rule_engine,scenario_threshold_applied,str,Scenario value of Readable condition satisfied by the occupancy
+rule_scenario_results.csv,operational_rule_engine,scenario_advisory_status,str,Scenario value of ROUTINE / ELEVATED / HIGH / DATA QUALITY REVIEW
+rule_scenario_results.csv,operational_rule_engine,scenario_recommendation,str,"Scenario value of Proposed management recommendation (DSS guidance, not official policy)"
+rule_scenario_results.csv,operational_rule_engine,scenario_data_quality_status,str,"Scenario value of VALID, or the list of missing/invalid critical inputs"
+rule_scenario_results.csv,operational_rule_engine,level_change,Int64,Scenario rule level minus original rule level
+rule_scenario_results.csv,operational_rule_engine,rule_transition,str,Original -> scenario rule level
+rule_scenario_results.csv,operational_rule_engine,escalated,boolean,Scenario rule level is higher than the original rule level
+rule_scenario_results.csv,operational_rule_engine,scenario_type,str,Nature of the scenario (hypothetical stress test / experimental model sensitivity)
+rule_scenario_results.csv,operational_rule_engine,assumptions,str,Scenario assumptions
+rule_scenario_results.csv,operational_rule_engine,component,str,operational_rule_engine (primary DSS) or experimental_ml
+rule_evaluation_summary.csv,operational_rule_engine,evaluation_area,str,Evaluation question addressed
+rule_evaluation_summary.csv,operational_rule_engine,measure,str,Measure name
+rule_evaluation_summary.csv,operational_rule_engine,variant,str,"Variant (rule, threshold shift, scenario, month...)"
+rule_evaluation_summary.csv,operational_rule_engine,escalation_level,Int64,"Recorded escalation level (1-3, ordinal)"
+rule_evaluation_summary.csv,operational_rule_engine,value,float64,Metric value
+rule_evaluation_summary.csv,operational_rule_engine,unit,str,Unit of value
+rule_evaluation_summary.csv,operational_rule_engine,note,str,Interpretation caveat
+rule_evaluation_summary.csv,operational_rule_engine,component,str,operational_rule_engine (primary DSS) or experimental_ml
+predictions.csv,experimental_ml,prediction_date,datetime64[us],Date whose end-of-day data is used to make the forecast (day t)
+predictions.csv,experimental_ml,target_date,datetime64[us],Date being forecast (day t+1)
+predictions.csv,experimental_ml,hospital,str,Hospital identifier
+predictions.csv,experimental_ml,period,str,"Chronological partition: train, validation, test or forecast"
+predictions.csv,experimental_ml,model_name,str,Model identifier
+predictions.csv,experimental_ml,model_label,str,Readable model name
+predictions.csv,experimental_ml,is_selected_model,bool,True for the model selected for deployment
+predictions.csv,experimental_ml,model_fit_scope,str,Data the model was fitted on when producing the prediction
+predictions.csv,experimental_ml,current_escalation_level,int64,Recorded escalation level on the prediction date
+predictions.csv,experimental_ml,actual_class,Int64,Actual next-day escalation level (blank for forward forecasts)
+predictions.csv,experimental_ml,predicted_class,int64,Predicted next-day escalation level
+predictions.csv,experimental_ml,confidence,float64,Maximum class probability
+predictions.csv,experimental_ml,is_correct,boolean,predicted_class == actual_class
+predictions.csv,experimental_ml,component,str,operational_rule_engine (primary DSS) or experimental_ml
+predictions.csv,experimental_ml,operational_status,str,Governance status of the output; experimental ML outputs are not approved for operational decisions
+prediction_probabilities.csv,experimental_ml,prediction_date,datetime64[us],Date whose end-of-day data is used to make the forecast (day t)
+prediction_probabilities.csv,experimental_ml,target_date,datetime64[us],Date being forecast (day t+1)
+prediction_probabilities.csv,experimental_ml,hospital,str,Hospital identifier
+prediction_probabilities.csv,experimental_ml,period,str,"Chronological partition: train, validation, test or forecast"
+prediction_probabilities.csv,experimental_ml,model_name,str,Model identifier
+prediction_probabilities.csv,experimental_ml,is_selected_model,bool,True for the model selected for deployment
+prediction_probabilities.csv,experimental_ml,escalation_class,int64,Escalation level the row refers to
+prediction_probabilities.csv,experimental_ml,probability,float64,Predicted probability of escalation_class
+prediction_probabilities.csv,experimental_ml,component,str,operational_rule_engine (primary DSS) or experimental_ml
+prediction_probabilities.csv,experimental_ml,operational_status,str,Governance status of the output; experimental ML outputs are not approved for operational decisions
+decisions.csv,experimental_ml,prediction_date,datetime64[us],Date whose end-of-day data is used to make the forecast (day t)
+decisions.csv,experimental_ml,target_date,datetime64[us],Date being forecast (day t+1)
+decisions.csv,experimental_ml,hospital,str,Hospital identifier
+decisions.csv,experimental_ml,period,str,"Chronological partition: train, validation, test or forecast"
+decisions.csv,experimental_ml,model_name,str,Model identifier
+decisions.csv,experimental_ml,current_escalation_level,int64,Recorded escalation level on the prediction date
+decisions.csv,experimental_ml,actual_class,Int64,Actual next-day escalation level (blank for forward forecasts)
+decisions.csv,experimental_ml,predicted_class,int64,Predicted next-day escalation level
+decisions.csv,experimental_ml,prob_level_1,float64,Predicted probability of level 1
+decisions.csv,experimental_ml,prob_level_2,float64,Predicted probability of level 2
+decisions.csv,experimental_ml,prob_level_3,float64,Predicted probability of level 3
+decisions.csv,experimental_ml,prob_level_2_or_above,float64,Predicted probability of level 2 or 3
+decisions.csv,experimental_ml,confidence,float64,Maximum class probability
+decisions.csv,experimental_ml,advisory_status,str,ROUTINE / ELEVATED / HIGH / DATA QUALITY REVIEW
+decisions.csv,experimental_ml,advisory_rank,int64,"Numeric order of advisory_status (0 = data quality review, 3 = high)"
+decisions.csv,experimental_ml,recommended_action,str,Proposed DSS guidance (not official hospital policy)
+decisions.csv,experimental_ml,data_quality_status,str,"VALID, or the list of missing/invalid critical inputs"
+decisions.csv,experimental_ml,low_confidence_flag,bool,True when confidence is below the low-confidence threshold
+decisions.csv,experimental_ml,human_review_note,str,Human-oversight message accompanying the advisory
+decisions.csv,experimental_ml,decision_basis,str,Rule used for the advisory: probability thresholds or predicted-class fallback
+decisions.csv,experimental_ml,high_threshold,object,Validation-tuned threshold on P(level 3) for a HIGH advisory (blank = predicted-class fallback)
+decisions.csv,experimental_ml,elevated_threshold,object,Validation-tuned threshold on P(level >= 2) for an ELEVATED advisory (blank = predicted-class fallback)
+decisions.csv,experimental_ml,explanation_summary,str,Top SHAP contributors for and against the predicted class (test period only)
+decisions.csv,experimental_ml,component,str,operational_rule_engine (primary DSS) or experimental_ml
+decisions.csv,experimental_ml,operational_status,str,Governance status of the output; experimental ML outputs are not approved for operational decisions
+model_comparison.csv,experimental_ml,model_name,str,Model identifier
+model_comparison.csv,experimental_ml,dataset,str,validation or test
+model_comparison.csv,experimental_ml,n_observations,int64,Number of observations evaluated
+model_comparison.csv,experimental_ml,accuracy,float64,Accuracy
+model_comparison.csv,experimental_ml,balanced_accuracy,float64,Mean per-class recall
+model_comparison.csv,experimental_ml,precision_macro,float64,Unweighted mean of per-class precision
+model_comparison.csv,experimental_ml,recall_macro,float64,Unweighted mean of per-class recall
+model_comparison.csv,experimental_ml,f1_macro,float64,Unweighted mean of per-class F1
+model_comparison.csv,experimental_ml,f1_weighted,float64,Support-weighted mean of per-class F1
+model_comparison.csv,experimental_ml,ordinal_mae,float64,Mean absolute difference between actual and predicted level
+model_comparison.csv,experimental_ml,high_level_recall,float64,Share of actual level-3 days predicted as level 3
+model_comparison.csv,experimental_ml,high_level_precision,float64,Share of level-3 predictions that were correct
+model_comparison.csv,experimental_ml,high_level_false_alert_rate,float64,Share of non-level-3 days predicted as level 3
+model_comparison.csv,experimental_ml,model_label,str,Readable model name
+model_comparison.csv,experimental_ml,model_type,str,machine learning or baseline
+model_comparison.csv,experimental_ml,is_selected_model,bool,True for the model selected for deployment
+model_comparison.csv,experimental_ml,cv_f1_macro_mean,float64,Mean macro-F1 across expanding-window CV folds in the training period
+model_comparison.csv,experimental_ml,cv_f1_macro_std,float64,Std of macro-F1 across CV folds
+model_comparison.csv,experimental_ml,hyperparameters,str,Selected hyper-parameters
+model_comparison.csv,experimental_ml,component,str,operational_rule_engine (primary DSS) or experimental_ml
+model_comparison.csv,experimental_ml,operational_status,str,Governance status of the output; experimental ML outputs are not approved for operational decisions
+evaluation_metrics.csv,experimental_ml,model_name,str,Model identifier
+evaluation_metrics.csv,experimental_ml,dataset,str,validation or test
+evaluation_metrics.csv,experimental_ml,escalation_class,object,Escalation level the row refers to
+evaluation_metrics.csv,experimental_ml,metric,str,Metric name
+evaluation_metrics.csv,experimental_ml,value,float64,Metric value
+evaluation_metrics.csv,experimental_ml,component,str,operational_rule_engine (primary DSS) or experimental_ml
+evaluation_metrics.csv,experimental_ml,operational_status,str,Governance status of the output; experimental ML outputs are not approved for operational decisions
+confusion_matrix.csv,experimental_ml,actual_class,int64,Actual next-day escalation level (blank for forward forecasts)
+confusion_matrix.csv,experimental_ml,predicted_class,int64,Predicted next-day escalation level
+confusion_matrix.csv,experimental_ml,count,int64,Number of observations
+confusion_matrix.csv,experimental_ml,model_name,str,Model identifier
+confusion_matrix.csv,experimental_ml,dataset,str,validation or test
+confusion_matrix.csv,experimental_ml,model_label,str,Readable model name
+confusion_matrix.csv,experimental_ml,is_selected_model,bool,True for the model selected for deployment
+confusion_matrix.csv,experimental_ml,component,str,operational_rule_engine (primary DSS) or experimental_ml
+confusion_matrix.csv,experimental_ml,operational_status,str,Governance status of the output; experimental ML outputs are not approved for operational decisions
+feature_importance.csv,experimental_ml,feature,str,Engineered feature name
+feature_importance.csv,experimental_ml,importance,float64,Mean decrease in score when the feature is permuted
+feature_importance.csv,experimental_ml,importance_std,float64,Std of importance across permutation repeats
+feature_importance.csv,experimental_ml,method,str,Importance method
+feature_importance.csv,experimental_ml,rank,int64,Rank within method (1 = most important)
+feature_importance.csv,experimental_ml,model_name,str,Model identifier
+feature_importance.csv,experimental_ml,component,str,operational_rule_engine (primary DSS) or experimental_ml
+feature_importance.csv,experimental_ml,operational_status,str,Governance status of the output; experimental ML outputs are not approved for operational decisions
+local_explanations.csv,experimental_ml,prediction_date,datetime64[us],Date whose end-of-day data is used to make the forecast (day t)
+local_explanations.csv,experimental_ml,target_date,datetime64[us],Date being forecast (day t+1)
+local_explanations.csv,experimental_ml,hospital,str,Hospital identifier
+local_explanations.csv,experimental_ml,explained_class,int64,Class whose probability is explained (the predicted class)
+local_explanations.csv,experimental_ml,base_value,float64,Expected probability of explained_class over the background data
+local_explanations.csv,experimental_ml,feature,str,Engineered feature name
+local_explanations.csv,experimental_ml,feature_value,float64,Feature value for this prediction
+local_explanations.csv,experimental_ml,shap_value,float64,"Additive contribution to the explained class probability (not a probability, not causal)"
+local_explanations.csv,experimental_ml,direction,str,Whether the feature raises or lowers the explained class probability
+local_explanations.csv,experimental_ml,abs_rank,int64,Rank by absolute contribution within the prediction
+local_explanations.csv,experimental_ml,is_top_contributor,bool,True for the five largest absolute contributors
+local_explanations.csv,experimental_ml,model_name,str,Model identifier
+local_explanations.csv,experimental_ml,component,str,operational_rule_engine (primary DSS) or experimental_ml
+local_explanations.csv,experimental_ml,operational_status,str,Governance status of the output; experimental ML outputs are not approved for operational decisions
+scenario_results.csv,experimental_ml,prediction_date,datetime64[us],Date whose end-of-day data is used to make the forecast (day t)
+scenario_results.csv,experimental_ml,hospital,str,Hospital identifier
+scenario_results.csv,experimental_ml,scenario_id,str,Scenario identifier
+scenario_results.csv,experimental_ml,scenario_group,str,"S0 baseline, S1 demand surge, S2 capacity reduction, S3 combined"
+scenario_results.csv,experimental_ml,scenario_name,str,Readable scenario name
+scenario_results.csv,experimental_ml,demand_increase_pct,float64,"Percentage increase applied to attendances, ambulance arrivals and admissions"
+scenario_results.csv,experimental_ml,bed_reduction_pct,float64,Percentage reduction applied to beds_open
+scenario_results.csv,experimental_ml,target_date,datetime64[us],Date being forecast (day t+1)
+scenario_results.csv,experimental_ml,attendances,int64,ED attendances
+scenario_results.csv,experimental_ml,ambulance_arrivals,int64,Ambulance arrivals
+scenario_results.csv,experimental_ml,admissions,int64,Admissions
+scenario_results.csv,experimental_ml,beds_open,int64,Beds open
+scenario_results.csv,experimental_ml,beds_occupied,int64,Beds occupied
+scenario_results.csv,experimental_ml,displaced_patients,int64,Occupied beds exceeding the reduced capacity (scenario only)
+scenario_results.csv,experimental_ml,bed_occupancy_rate,float64,beds_occupied / beds_open (proportion 0-1)
+scenario_results.csv,experimental_ml,bed_headroom,int64,beds_open - beds_occupied
+scenario_results.csv,experimental_ml,scenario_rule_escalation_level,int64,Scenario value of Escalation level assigned by the occupancy rule (blank if data quality review)
+scenario_results.csv,experimental_ml,scenario_prob_level_1,float64,Scenario value of Predicted probability of level 1
+scenario_results.csv,experimental_ml,scenario_prob_level_2,float64,Scenario value of Predicted probability of level 2
+scenario_results.csv,experimental_ml,scenario_prob_level_3,float64,Scenario value of Predicted probability of level 3
+scenario_results.csv,experimental_ml,scenario_predicted_class,int64,Scenario value of Predicted next-day escalation level
+scenario_results.csv,experimental_ml,scenario_confidence,float64,Scenario value of Maximum class probability
+scenario_results.csv,experimental_ml,scenario_advisory_status,str,Scenario value of ROUTINE / ELEVATED / HIGH / DATA QUALITY REVIEW
+scenario_results.csv,experimental_ml,scenario_recommended_action,str,Scenario value of Proposed DSS guidance (not official hospital policy)
+scenario_results.csv,experimental_ml,baseline_prob_level_1,float64,Baseline (S0) value of Predicted probability of level 1
+scenario_results.csv,experimental_ml,delta_prob_level_1,float64,Scenario minus baseline: Predicted probability of level 1
+scenario_results.csv,experimental_ml,baseline_prob_level_2,float64,Baseline (S0) value of Predicted probability of level 2
+scenario_results.csv,experimental_ml,delta_prob_level_2,float64,Scenario minus baseline: Predicted probability of level 2
+scenario_results.csv,experimental_ml,baseline_prob_level_3,float64,Baseline (S0) value of Predicted probability of level 3
+scenario_results.csv,experimental_ml,delta_prob_level_3,float64,Scenario minus baseline: Predicted probability of level 3
+scenario_results.csv,experimental_ml,baseline_predicted_class,int64,Baseline (S0) value of Predicted next-day escalation level
+scenario_results.csv,experimental_ml,baseline_advisory_status,str,Baseline (S0) value of ROUTINE / ELEVATED / HIGH / DATA QUALITY REVIEW
+scenario_results.csv,experimental_ml,baseline_rule_escalation_level,int64,Baseline (S0) value of Escalation level assigned by the occupancy rule (blank if data quality review)
+scenario_results.csv,experimental_ml,predicted_class_change,int64,Scenario predicted level minus baseline predicted level
+scenario_results.csv,experimental_ml,advisory_changed,bool,Scenario advisory differs from baseline advisory
+scenario_results.csv,experimental_ml,assumptions,str,Scenario assumptions
+scenario_results.csv,experimental_ml,scenario_type,str,Nature of the scenario (hypothetical stress test / experimental model sensitivity)
+scenario_results.csv,experimental_ml,component,str,operational_rule_engine (primary DSS) or experimental_ml
+scenario_results.csv,experimental_ml,period,str,"Chronological partition: train, validation, test or forecast"
+scenario_results.csv,experimental_ml,operational_status,str,Governance status of the output; experimental ML outputs are not approved for operational decisions
+scenario_summary.csv,experimental_ml,scenario_id,str,Scenario identifier
+scenario_summary.csv,experimental_ml,scenario_group,str,"S0 baseline, S1 demand surge, S2 capacity reduction, S3 combined"
+scenario_summary.csv,experimental_ml,scenario_name,str,Readable scenario name
+scenario_summary.csv,experimental_ml,demand_increase_pct,float64,"Percentage increase applied to attendances, ambulance arrivals and admissions"
+scenario_summary.csv,experimental_ml,bed_reduction_pct,float64,Percentage reduction applied to beds_open
+scenario_summary.csv,experimental_ml,n_days,int64,Number of prediction days
+scenario_summary.csv,experimental_ml,mean_occupancy,float64,Mean scenario occupancy rate
+scenario_summary.csv,experimental_ml,mean_displaced_patients,float64,Mean displaced patients per day
+scenario_summary.csv,experimental_ml,pct_days_rule_level_3,float64,% of days at rule level 3 under the scenario
+scenario_summary.csv,experimental_ml,mean_prob_level_1,float64,Mean of Predicted probability of level 1
+scenario_summary.csv,experimental_ml,mean_prob_level_2,float64,Mean of Predicted probability of level 2
+scenario_summary.csv,experimental_ml,mean_prob_level_3,float64,Mean of Predicted probability of level 3
+scenario_summary.csv,experimental_ml,mean_delta_prob_level_3,float64,Mean change in P(level 3) versus baseline
+scenario_summary.csv,experimental_ml,pct_days_predicted_level_3,float64,% of days the model predicts next-day level 3
+scenario_summary.csv,experimental_ml,pct_days_high_advisory,float64,% of days with a HIGH advisory
+scenario_summary.csv,experimental_ml,pct_days_advisory_changed,float64,% of days whose advisory differs from baseline
+scenario_summary.csv,experimental_ml,component,str,operational_rule_engine (primary DSS) or experimental_ml
+scenario_summary.csv,experimental_ml,operational_status,str,Governance status of the output; experimental ML outputs are not approved for operational decisions

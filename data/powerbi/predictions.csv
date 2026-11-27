@@ -1,0 +1,276 @@
+prediction_date,target_date,hospital,period,model_name,model_label,is_selected_model,model_fit_scope,current_escalation_level,actual_class,predicted_class,confidence,is_correct,component,operational_status
+2025-03-06,2025-03-07,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,3,3,2,0.507541,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-07,2025-03-08,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,3,1,2,0.553572,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-08,2025-03-09,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,1,1,3,0.400008,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-09,2025-03-10,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,1,3,3,0.393312,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-10,2025-03-11,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,3,2,2,0.451227,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-11,2025-03-12,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,2,3,3,0.35807,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-12,2025-03-13,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,3,1,2,0.47862,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-13,2025-03-14,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,1,3,2,0.517871,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-14,2025-03-15,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,3,1,2,0.475579,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-15,2025-03-16,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,1,1,2,0.430658,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-16,2025-03-17,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,1,1,3,0.58138,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-17,2025-03-18,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,1,3,3,0.61209,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-18,2025-03-19,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,3,2,3,0.464472,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-19,2025-03-20,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,2,2,3,0.454917,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-20,2025-03-21,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,2,1,3,0.457447,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-21,2025-03-22,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,1,3,3,0.398307,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-22,2025-03-23,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,3,1,2,0.448544,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-23,2025-03-24,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,1,3,3,0.448022,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-24,2025-03-25,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,3,2,2,0.61936,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-25,2025-03-26,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,2,1,2,0.473907,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-26,2025-03-27,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,1,2,3,0.454072,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-27,2025-03-28,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,2,1,2,0.439874,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-28,2025-03-29,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,1,3,2,0.461424,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-29,2025-03-30,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,3,2,2,0.533153,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-30,2025-03-31,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,2,1,2,0.536674,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-31,2025-04-01,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,1,3,1,0.474782,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-01,2025-04-02,Royal Hope Hospital,validation,logistic_regression,Logistic Regression,False,train,3,1,2,0.434692,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-06,2025-03-07,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,3,3,1,0.367307,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-07,2025-03-08,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,3,1,1,0.357655,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-08,2025-03-09,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,1,1,1,0.428032,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-09,2025-03-10,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,1,3,2,0.360419,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-10,2025-03-11,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,3,2,2,0.36067,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-11,2025-03-12,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,2,3,2,0.362612,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-12,2025-03-13,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,3,1,2,0.41652,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-13,2025-03-14,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,1,3,1,0.372865,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-14,2025-03-15,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,3,1,2,0.37882,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-15,2025-03-16,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,1,1,2,0.406473,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-16,2025-03-17,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,1,1,1,0.387843,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-17,2025-03-18,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,1,3,2,0.363506,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-18,2025-03-19,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,3,2,3,0.485499,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-19,2025-03-20,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,2,2,2,0.371438,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-20,2025-03-21,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,2,1,2,0.391493,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-21,2025-03-22,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,1,3,3,0.337298,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-22,2025-03-23,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,3,1,2,0.361681,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-23,2025-03-24,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,1,3,2,0.379336,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-24,2025-03-25,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,3,2,2,0.375455,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-25,2025-03-26,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,2,1,3,0.38455,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-26,2025-03-27,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,1,2,1,0.381911,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-27,2025-03-28,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,2,1,2,0.448836,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-28,2025-03-29,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,1,3,2,0.42247,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-29,2025-03-30,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,3,2,3,0.358915,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-30,2025-03-31,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,2,1,2,0.405069,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-31,2025-04-01,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,1,3,1,0.443978,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-01,2025-04-02,Royal Hope Hospital,validation,random_forest,Random Forest,True,train,3,1,1,0.403407,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-06,2025-03-07,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,3,3,2,0.704755,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-07,2025-03-08,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,3,1,2,0.661843,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-08,2025-03-09,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,1,1,1,0.700764,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-09,2025-03-10,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,1,3,2,0.547806,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-10,2025-03-11,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,3,2,2,0.459383,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-11,2025-03-12,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,2,3,1,0.728194,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-12,2025-03-13,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,3,1,2,0.61274,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-13,2025-03-14,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,1,3,1,0.427126,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-14,2025-03-15,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,3,1,1,0.443482,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-15,2025-03-16,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,1,1,2,0.404227,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-16,2025-03-17,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,1,1,2,0.637825,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-17,2025-03-18,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,1,3,2,0.727749,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-18,2025-03-19,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,3,2,3,0.888167,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-19,2025-03-20,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,2,2,1,0.741915,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-20,2025-03-21,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,2,1,3,0.366774,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-21,2025-03-22,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,1,3,1,0.846307,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-22,2025-03-23,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,3,1,1,0.628512,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-23,2025-03-24,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,1,3,1,0.49744,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-24,2025-03-25,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,3,2,1,0.701212,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-25,2025-03-26,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,2,1,1,0.424267,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-26,2025-03-27,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,1,2,1,0.581522,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-27,2025-03-28,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,2,1,2,0.610913,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-28,2025-03-29,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,1,3,2,0.747279,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-29,2025-03-30,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,3,2,3,0.561525,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-30,2025-03-31,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,2,1,1,0.793421,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-31,2025-04-01,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,1,3,1,0.793487,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-01,2025-04-02,Royal Hope Hospital,validation,hist_gradient_boosting,HistGradientBoosting,False,train,3,1,1,0.70303,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-06,2025-03-07,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,3,3,3,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-07,2025-03-08,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,3,1,3,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-08,2025-03-09,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,1,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-09,2025-03-10,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-10,2025-03-11,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,3,2,3,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-11,2025-03-12,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,2,3,2,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-12,2025-03-13,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,3,1,3,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-13,2025-03-14,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-14,2025-03-15,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,3,1,3,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-15,2025-03-16,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,1,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-16,2025-03-17,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,1,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-17,2025-03-18,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-18,2025-03-19,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,3,2,3,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-19,2025-03-20,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,2,2,2,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-20,2025-03-21,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,2,1,2,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-21,2025-03-22,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-22,2025-03-23,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,3,1,3,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-23,2025-03-24,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-24,2025-03-25,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,3,2,3,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-25,2025-03-26,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,2,1,2,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-26,2025-03-27,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,1,2,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-27,2025-03-28,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,2,1,2,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-28,2025-03-29,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-29,2025-03-30,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,3,2,3,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-30,2025-03-31,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,2,1,2,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-31,2025-04-01,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-01,2025-04-02,Royal Hope Hospital,validation,persistence_baseline,Persistence baseline,False,train,3,1,3,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-06,2025-03-07,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,3,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-07,2025-03-08,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,3,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-08,2025-03-09,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,1,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-09,2025-03-10,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-10,2025-03-11,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,3,2,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-11,2025-03-12,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,2,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-12,2025-03-13,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,3,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-13,2025-03-14,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-14,2025-03-15,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,3,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-15,2025-03-16,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,1,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-16,2025-03-17,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,1,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-17,2025-03-18,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-18,2025-03-19,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,3,2,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-19,2025-03-20,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,2,2,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-20,2025-03-21,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,2,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-21,2025-03-22,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-22,2025-03-23,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,3,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-23,2025-03-24,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-24,2025-03-25,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,3,2,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-25,2025-03-26,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,2,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-26,2025-03-27,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,1,2,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-27,2025-03-28,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,2,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-28,2025-03-29,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-29,2025-03-30,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,3,2,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-30,2025-03-31,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,2,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-03-31,2025-04-01,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-01,2025-04-02,Royal Hope Hospital,validation,majority_class_reference,Majority-class reference,False,train,3,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-02,2025-04-03,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,1,2,1,0.369386,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-03,2025-04-04,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,2,3,2,0.369086,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-04,2025-04-05,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,3,2,1,0.349135,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-05,2025-04-06,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,2,1,1,0.471064,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-06,2025-04-07,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,1,3,1,0.594916,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-07,2025-04-08,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,3,2,1,0.436885,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-08,2025-04-09,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,2,1,1,0.514747,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-09,2025-04-10,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,1,1,1,0.478406,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-10,2025-04-11,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,1,3,3,0.539336,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-11,2025-04-12,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,3,2,1,0.55989,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-12,2025-04-13,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,2,2,1,0.632278,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-13,2025-04-14,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,2,3,1,0.431079,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-14,2025-04-15,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,3,3,1,0.481867,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-15,2025-04-16,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,3,1,1,0.604942,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-16,2025-04-17,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,1,1,1,0.581158,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-17,2025-04-18,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,1,1,1,0.652882,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-18,2025-04-19,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,1,3,1,0.569116,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-19,2025-04-20,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,3,1,1,0.627143,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-20,2025-04-21,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,1,2,3,0.422223,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-21,2025-04-22,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,2,3,3,0.373673,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-22,2025-04-23,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,3,3,2,0.471642,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-23,2025-04-24,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,3,1,2,0.473726,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-24,2025-04-25,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,1,3,3,0.439451,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-25,2025-04-26,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,3,1,2,0.500072,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-26,2025-04-27,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,1,3,1,0.397925,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-27,2025-04-28,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,3,1,3,0.401852,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-28,2025-04-29,Royal Hope Hospital,test,logistic_regression,Logistic Regression,False,train+validation,1,1,3,0.381041,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-02,2025-04-03,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,1,2,1,0.390172,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-03,2025-04-04,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,2,3,1,0.45412,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-04,2025-04-05,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,3,2,1,0.432216,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-05,2025-04-06,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,2,1,1,0.400391,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-06,2025-04-07,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,1,3,1,0.522332,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-07,2025-04-08,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,3,2,1,0.419645,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-08,2025-04-09,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,2,1,1,0.451064,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-09,2025-04-10,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,1,1,1,0.506826,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-10,2025-04-11,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,1,3,3,0.440293,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-11,2025-04-12,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,3,2,1,0.396285,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-12,2025-04-13,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,2,2,1,0.473702,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-13,2025-04-14,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,2,3,3,0.375139,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-14,2025-04-15,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,3,3,1,0.440794,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-15,2025-04-16,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,3,1,1,0.458631,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-16,2025-04-17,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,1,1,1,0.540229,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-17,2025-04-18,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,1,1,1,0.559779,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-18,2025-04-19,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,1,3,1,0.578356,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-19,2025-04-20,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,3,1,1,0.423486,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-20,2025-04-21,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,1,2,1,0.39559,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-21,2025-04-22,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,2,3,2,0.369152,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-22,2025-04-23,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,3,3,2,0.422095,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-23,2025-04-24,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,3,1,1,0.391654,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-24,2025-04-25,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,1,3,1,0.400846,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-25,2025-04-26,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,3,1,1,0.375922,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-26,2025-04-27,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,1,3,1,0.410889,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-27,2025-04-28,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,3,1,1,0.417753,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-28,2025-04-29,Royal Hope Hospital,test,random_forest,Random Forest,True,train+validation,1,1,1,0.428496,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-02,2025-04-03,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,1,2,1,0.555352,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-03,2025-04-04,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,2,3,1,0.840643,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-04,2025-04-05,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,3,2,1,0.837076,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-05,2025-04-06,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,2,1,1,0.604029,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-06,2025-04-07,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,1,3,1,0.856549,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-07,2025-04-08,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,3,2,1,0.530492,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-08,2025-04-09,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,2,1,1,0.747112,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-09,2025-04-10,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,1,1,2,0.543458,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-10,2025-04-11,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,1,3,3,0.646989,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-11,2025-04-12,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,3,2,3,0.415803,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-12,2025-04-13,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,2,2,2,0.465778,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-13,2025-04-14,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,2,3,1,0.668923,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-14,2025-04-15,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,3,3,1,0.535657,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-15,2025-04-16,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,3,1,1,0.595201,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-16,2025-04-17,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,1,1,1,0.687196,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-17,2025-04-18,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,1,1,2,0.526645,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-18,2025-04-19,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,1,3,1,0.877844,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-19,2025-04-20,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,3,1,1,0.667161,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-20,2025-04-21,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,1,2,1,0.486098,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-21,2025-04-22,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,2,3,1,0.500274,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-22,2025-04-23,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,3,3,2,0.866306,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-23,2025-04-24,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,3,1,2,0.522985,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-24,2025-04-25,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,1,3,2,0.560884,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-25,2025-04-26,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,3,1,3,0.623496,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-26,2025-04-27,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,1,3,1,0.476574,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-27,2025-04-28,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,3,1,1,0.844652,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-28,2025-04-29,Royal Hope Hospital,test,hist_gradient_boosting,HistGradientBoosting,False,train+validation,1,1,1,0.739692,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-02,2025-04-03,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,1,2,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-03,2025-04-04,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,2,3,2,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-04,2025-04-05,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,3,2,3,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-05,2025-04-06,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,2,1,2,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-06,2025-04-07,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-07,2025-04-08,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,3,2,3,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-08,2025-04-09,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,2,1,2,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-09,2025-04-10,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,1,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-10,2025-04-11,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-11,2025-04-12,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,3,2,3,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-12,2025-04-13,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,2,2,2,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-13,2025-04-14,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,2,3,2,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-14,2025-04-15,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,3,3,3,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-15,2025-04-16,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,3,1,3,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-16,2025-04-17,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,1,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-17,2025-04-18,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,1,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-18,2025-04-19,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-19,2025-04-20,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,3,1,3,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-20,2025-04-21,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,1,2,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-21,2025-04-22,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,2,3,2,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-22,2025-04-23,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,3,3,3,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-23,2025-04-24,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,3,1,3,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-24,2025-04-25,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-25,2025-04-26,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,3,1,3,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-26,2025-04-27,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-27,2025-04-28,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,3,1,3,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-28,2025-04-29,Royal Hope Hospital,test,persistence_baseline,Persistence baseline,False,train+validation,1,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-02,2025-04-03,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,1,2,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-03,2025-04-04,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,2,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-04,2025-04-05,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,3,2,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-05,2025-04-06,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,2,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-06,2025-04-07,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-07,2025-04-08,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,3,2,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-08,2025-04-09,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,2,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-09,2025-04-10,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,1,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-10,2025-04-11,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-11,2025-04-12,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,3,2,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-12,2025-04-13,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,2,2,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-13,2025-04-14,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,2,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-14,2025-04-15,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,3,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-15,2025-04-16,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,3,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-16,2025-04-17,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,1,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-17,2025-04-18,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,1,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-18,2025-04-19,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-19,2025-04-20,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,3,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-20,2025-04-21,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,1,2,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-21,2025-04-22,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,2,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-22,2025-04-23,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,3,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-23,2025-04-24,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,3,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-24,2025-04-25,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-25,2025-04-26,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,3,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-26,2025-04-27,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,1,3,1,1,False,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-27,2025-04-28,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,3,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-28,2025-04-29,Royal Hope Hospital,test,majority_class_reference,Majority-class reference,False,train+validation,1,1,1,1,True,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-29,2025-04-30,Royal Hope Hospital,forecast,logistic_regression,Logistic Regression,False,train+validation,1,,1,0.725145,,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-29,2025-04-30,Royal Hope Hospital,forecast,random_forest,Random Forest,True,train+validation,1,,1,0.426067,,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-29,2025-04-30,Royal Hope Hospital,forecast,hist_gradient_boosting,HistGradientBoosting,False,train+validation,1,,2,0.732343,,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-29,2025-04-30,Royal Hope Hospital,forecast,persistence_baseline,Persistence baseline,False,train+validation,1,,1,1,,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
+2025-04-29,2025-04-30,Royal Hope Hospital,forecast,majority_class_reference,Majority-class reference,False,train+validation,1,,1,1,,experimental_ml,EXPERIMENTAL - NOT APPROVED FOR OPERATIONAL DECISIONS
