@@ -1,0 +1,119 @@
+/// EXPERIMENTAL ML - NOT APPROVED FOR OPERATIONAL DECISIONS. SHAP contributions of each feature to the predicted class probability (test period and latest forward forecast). Additive contributions, not probabilities and not causal. Source: data/powerbi/local_explanations.csv.
+table 'ML SHAP Explanations'
+	lineageTag: aa817c9d-02f1-4800-bb99-1d3b4fb7c6f6
+
+	column 'Prediction Date (t)'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: a168320c-5442-4541-a872-77940f73d8de
+		summarizeBy: none
+		sourceColumn: prediction_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Target Date (t+1)'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 57d01304-d34d-4f17-a57a-131897a1a808
+		summarizeBy: none
+		sourceColumn: target_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hospital
+		dataType: string
+		isHidden
+		lineageTag: 0c596a93-dc64-4a98-99f4-d565138b6531
+		summarizeBy: none
+		sourceColumn: hospital
+
+	column 'Explained Class'
+		dataType: int64
+		lineageTag: f30ae9dc-e164-4473-ae76-56b4f940df04
+		summarizeBy: none
+		sourceColumn: explained_class
+
+	column 'Base Value'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 2f6d4438-be25-404f-85ff-8466d8d5c0d0
+		summarizeBy: none
+		sourceColumn: base_value
+
+	column Feature
+		dataType: string
+		lineageTag: 811e51a2-407d-4456-9a79-7f290cee774a
+		summarizeBy: none
+		sourceColumn: feature
+
+	column 'Feature Value'
+		dataType: double
+		formatString: #,##0.000
+		lineageTag: c61b12b0-0642-4ee1-8f4c-f03e60a8f2cd
+		summarizeBy: none
+		sourceColumn: feature_value
+
+	column 'SHAP Value'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 1ec9134d-841a-4d07-ad44-22840f7fffb3
+		summarizeBy: none
+		sourceColumn: shap_value
+
+	column 'Absolute SHAP Value'
+		dataType: double
+		isHidden
+		formatString: 0.0000
+		lineageTag: 5f0a07a3-9353-4653-a46f-c46426ba76ca
+		summarizeBy: none
+		sourceColumn: abs_shap_value
+
+	column Direction
+		dataType: string
+		lineageTag: 70a6aa8c-97a9-4dcc-bd2e-b22eb7e38fe9
+		summarizeBy: none
+		sourceColumn: direction
+
+	column 'Absolute Rank'
+		dataType: int64
+		lineageTag: 3bfef5c1-e23c-4499-8616-4e273c45ac13
+		summarizeBy: none
+		sourceColumn: abs_rank
+
+	column 'Is Top Contributor'
+		dataType: boolean
+		lineageTag: 87e962b8-17dc-40fd-89aa-7cd66c8395d8
+		summarizeBy: none
+		sourceColumn: is_top_contributor
+
+	column 'Model Name'
+		dataType: string
+		isHidden
+		lineageTag: d56ecb1b-7f3e-4291-b3b4-07cc1ae2f622
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column Component
+		dataType: string
+		isHidden
+		lineageTag: a190d677-c8a0-469a-bb44-eb8649cb4c76
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'Operational Status'
+		dataType: string
+		isHidden
+		lineageTag: 94232c31-78af-45a6-aa4b-c909fb6779a9
+		summarizeBy: none
+		sourceColumn: operational_status
+
+	partition 'ML SHAP Explanations' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("local_explanations.csv"),
+					Typed = Table.TransformColumnTypes(Source, {{"prediction_date", type date}, {"target_date", type date}, {"hospital", type text}, {"explained_class", Int64.Type}, {"base_value", type number}, {"feature", type text}, {"feature_value", type number}, {"shap_value", type number}, {"direction", type text}, {"abs_rank", Int64.Type}, {"is_top_contributor", type logical}, {"model_name", type text}, {"component", type text}, {"operational_status", type text}}, "en-US"),
+					WithAbs = Table.AddColumn(Typed, "abs_shap_value", each Number.Abs([shap_value]), type number)
+				in
+					WithAbs
+

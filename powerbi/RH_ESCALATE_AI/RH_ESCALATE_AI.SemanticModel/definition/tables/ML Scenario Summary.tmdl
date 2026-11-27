@@ -1,0 +1,143 @@
+/// EXPERIMENTAL ML - NOT APPROVED FOR OPERATIONAL DECISIONS. Model sensitivity to hypothetical demand / capacity scenarios (one row per scenario). Not operational evidence. Source: data/powerbi/scenario_summary.csv.
+table 'ML Scenario Summary'
+	lineageTag: 5132e095-d1dc-4661-b32f-b665a97f8f79
+
+	column 'Scenario ID'
+		dataType: string
+		lineageTag: ca32f683-2ddd-49b3-a0ed-e69a6c8cff45
+		summarizeBy: none
+		sourceColumn: scenario_id
+
+	column 'Scenario Group'
+		dataType: string
+		lineageTag: 13feb526-bde9-4236-aabb-7f5d0fd9ecd4
+		summarizeBy: none
+		sourceColumn: scenario_group
+
+	column Scenario
+		dataType: string
+		lineageTag: 982f4e62-2968-47f2-8cd7-199e9f0c43a9
+		summarizeBy: none
+		sourceColumn: scenario_name
+		sortByColumn: 'Scenario Order'
+
+	column 'Demand Increase (%)'
+		dataType: int64
+		lineageTag: 5babbb3a-b7d3-4824-93e6-d27f2eb6ec34
+		summarizeBy: none
+		sourceColumn: demand_increase_pct
+
+	column 'Bed Reduction (%)'
+		dataType: int64
+		lineageTag: 4ab079b8-4501-4fe4-bbb2-3e0de6533da1
+		summarizeBy: none
+		sourceColumn: bed_reduction_pct
+
+	column Days
+		dataType: int64
+		lineageTag: 666baeee-2c68-4616-8d1f-3cb5e643103b
+		summarizeBy: none
+		sourceColumn: n_days
+
+	column 'Mean Occupancy'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 56b57971-b9de-499f-93ae-1aa316df4a8b
+		summarizeBy: none
+		sourceColumn: mean_occupancy
+
+	column 'Mean Displaced Patients'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 7337e25e-76da-44ca-86ba-c11c563ab4f4
+		summarizeBy: none
+		sourceColumn: mean_displaced_patients
+
+	column '% Days Rule Level 3'
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 6e81b34a-c6c2-4b17-a5a2-b1e3f228b903
+		summarizeBy: none
+		sourceColumn: pct_days_rule_level_3
+
+	column 'Mean P(Level 1)'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 28ef890d-fb80-40c4-a146-4b6a201d9a06
+		summarizeBy: none
+		sourceColumn: mean_prob_level_1
+
+	column 'Mean P(Level 2)'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 2f5c96de-6d09-4808-b995-7aec03a7ce2c
+		summarizeBy: none
+		sourceColumn: mean_prob_level_2
+
+	column 'Mean P(Level 3)'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9b0bce50-d698-4df7-93b0-1f61c719016a
+		summarizeBy: none
+		sourceColumn: mean_prob_level_3
+
+	column 'Mean Change in P(Level 3)'
+		dataType: double
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: f0f7650b-c23c-4f36-9bd9-ec8875b959da
+		summarizeBy: none
+		sourceColumn: mean_delta_prob_level_3
+
+	column '% Days Predicted Level 3'
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: 4897ec7d-7629-4cdd-96b6-f47f50958da9
+		summarizeBy: none
+		sourceColumn: pct_days_predicted_level_3
+
+	column '% Days HIGH Advisory (model)'
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: d1d3b125-90a4-4228-8366-06798173f878
+		summarizeBy: none
+		sourceColumn: pct_days_high_advisory
+
+	column '% Days Advisory Changed'
+		dataType: double
+		formatString: 0.0" %"
+		lineageTag: dee00707-2346-4d76-8852-224127051c03
+		summarizeBy: none
+		sourceColumn: pct_days_advisory_changed
+
+	column Component
+		dataType: string
+		isHidden
+		lineageTag: 94b29311-d41e-4880-9cc5-26e0b681c19a
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'Operational Status'
+		dataType: string
+		isHidden
+		lineageTag: ceeb4454-fbc0-4c6e-9f92-f86c77eca999
+		summarizeBy: none
+		sourceColumn: operational_status
+
+	column 'Scenario Order'
+		dataType: int64
+		isHidden
+		lineageTag: b6acf7b4-f717-4b0e-b247-8af869e38a76
+		summarizeBy: none
+		sourceColumn: scenario_order
+
+	partition 'ML Scenario Summary' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("scenario_summary.csv"),
+					Typed = Table.TransformColumnTypes(Source, {{"scenario_id", type text}, {"scenario_group", type text}, {"scenario_name", type text}, {"demand_increase_pct", Int64.Type}, {"bed_reduction_pct", Int64.Type}, {"n_days", Int64.Type}, {"mean_occupancy", type number}, {"mean_displaced_patients", type number}, {"pct_days_rule_level_3", type number}, {"mean_prob_level_1", type number}, {"mean_prob_level_2", type number}, {"mean_prob_level_3", type number}, {"mean_delta_prob_level_3", type number}, {"pct_days_predicted_level_3", type number}, {"pct_days_high_advisory", type number}, {"pct_days_advisory_changed", type number}, {"component", type text}, {"operational_status", type text}}, "en-US"),
+					ScenarioIds = List.Sort(List.Distinct(Typed[scenario_id])),
+					WithOrder = Table.AddColumn(Typed, "scenario_order", each List.PositionOf(ScenarioIds, [scenario_id]) + 1, Int64.Type)
+				in
+					WithOrder
+

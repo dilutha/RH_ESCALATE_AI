@@ -5,3 +5,9 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 outputs/logs/
+
+# Power BI Project (PBIP) - machine-specific / generated files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/*.pbix.bak
+*.pbix

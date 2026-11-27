@@ -1,0 +1,29 @@
+/// EXPERIMENTAL ML. Evaluation dataset dimension (chronological validation and test periods) derived from model_comparison.csv.
+table 'ML Dataset'
+	lineageTag: 8163b89c-e896-4bd6-bde7-2ec300945168
+
+	column Dataset
+		dataType: string
+		isKey
+		lineageTag: 97d2f47e-42d2-4d9b-877f-f6530c2301e8
+		summarizeBy: none
+		sourceColumn: dataset
+		sortByColumn: 'Dataset Order'
+
+	column 'Dataset Order'
+		dataType: int64
+		isHidden
+		lineageTag: 997784be-9f38-4c50-b919-3837083dcc1b
+		summarizeBy: none
+		sourceColumn: dataset_order
+
+	partition 'ML Dataset' = m
+		mode: import
+		source =
+				let
+					Datasets = Table.Distinct(Table.SelectColumns(LoadCsv("model_comparison.csv"), {"dataset"})),
+					WithOrder = Table.AddColumn(Datasets, "dataset_order", each if [dataset] = "validation" then 1 else if [dataset] = "test" then 2 else 3, Int64.Type),
+					Typed = Table.TransformColumnTypes(WithOrder, {{"dataset", type text}}, "en-US")
+				in
+					Typed
+

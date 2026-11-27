@@ -1,0 +1,155 @@
+/// EXPERIMENTAL ML - NOT APPROVED FOR OPERATIONAL DECISIONS. Precomputed performance of every candidate model on the chronological validation and test periods. Source: data/powerbi/model_comparison.csv.
+table 'ML Model Comparison'
+	lineageTag: ff5c803d-e330-4c09-8df0-57cca6d41e09
+
+	column 'Model Name'
+		dataType: string
+		isHidden
+		lineageTag: 9897f646-db9b-4b0b-ae0c-d7f39a225d59
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column Dataset
+		dataType: string
+		isHidden
+		lineageTag: d6305776-6d0e-4fb1-843f-47a006976fc2
+		summarizeBy: none
+		sourceColumn: dataset
+
+	column Observations
+		dataType: int64
+		lineageTag: 347a5309-c86d-4515-b2f7-8ead863da5e7
+		summarizeBy: none
+		sourceColumn: n_observations
+
+	column Accuracy
+		dataType: double
+		formatString: 0.000
+		lineageTag: 0bed7fd4-cb31-4ae5-99c6-aea66c99db1d
+		summarizeBy: none
+		sourceColumn: accuracy
+
+	column 'Balanced Accuracy'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 7e84584d-a611-4b91-b523-fc15a5b6d9cc
+		summarizeBy: none
+		sourceColumn: balanced_accuracy
+
+	column 'Macro Precision'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 53798e3a-aabb-4cdd-98c7-356d66eee486
+		summarizeBy: none
+		sourceColumn: precision_macro
+
+	column 'Macro Recall'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 81f310e9-45f3-4642-8fe6-d872081a3f36
+		summarizeBy: none
+		sourceColumn: recall_macro
+
+	column Macro-F1
+		dataType: double
+		formatString: 0.000
+		lineageTag: 6bb3ab79-7649-4502-97ef-fda5537af774
+		summarizeBy: none
+		sourceColumn: f1_macro
+
+	column 'Weighted F1'
+		dataType: double
+		formatString: 0.000
+		lineageTag: dcd2ed35-7bcf-4f05-a7be-47076a9fc795
+		summarizeBy: none
+		sourceColumn: f1_weighted
+
+	column 'Ordinal MAE'
+		dataType: double
+		formatString: 0.000
+		lineageTag: aee5b86a-0f17-4d71-81b7-59402d639f16
+		summarizeBy: none
+		sourceColumn: ordinal_mae
+
+	column 'Level 3 Recall'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 9a26995c-2591-4b6a-8b0c-9102441992b4
+		summarizeBy: none
+		sourceColumn: high_level_recall
+
+	column 'Level 3 Precision'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 5f7da9f4-9357-4153-865b-4d5825d41084
+		summarizeBy: none
+		sourceColumn: high_level_precision
+
+	column 'Level 3 False Alert Rate'
+		dataType: double
+		formatString: 0.000
+		lineageTag: b25062d5-0525-4eec-a66e-d0e07de724ba
+		summarizeBy: none
+		sourceColumn: high_level_false_alert_rate
+
+	column Model
+		dataType: string
+		lineageTag: faabeee7-88b3-478a-ad47-a4c5ba558571
+		summarizeBy: none
+		sourceColumn: model_label
+
+	column 'Model Type'
+		dataType: string
+		lineageTag: 0e540156-4737-4422-82bd-6d5c9044a45b
+		summarizeBy: none
+		sourceColumn: model_type
+
+	column 'Is Selected Model'
+		dataType: boolean
+		lineageTag: bc7fd97f-febb-4efa-bf42-18c0f1ec00da
+		summarizeBy: none
+		sourceColumn: is_selected_model
+
+	column 'CV Macro-F1 Mean'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 9f709534-dd4f-44a6-bbee-e30c6039ad60
+		summarizeBy: none
+		sourceColumn: cv_f1_macro_mean
+
+	column 'CV Macro-F1 Std'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 64c28404-c88b-4027-8a69-505380255131
+		summarizeBy: none
+		sourceColumn: cv_f1_macro_std
+
+	column Hyperparameters
+		dataType: string
+		lineageTag: 99df4bbf-e7d1-4eb3-a712-2b90e795e569
+		summarizeBy: none
+		sourceColumn: hyperparameters
+
+	column Component
+		dataType: string
+		isHidden
+		lineageTag: 58c00807-2d45-4873-b1d8-90e032cc17cc
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'Operational Status'
+		dataType: string
+		isHidden
+		lineageTag: 1d540a6b-057b-42c3-a793-78374bfe646a
+		summarizeBy: none
+		sourceColumn: operational_status
+
+	partition 'ML Model Comparison' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("model_comparison.csv"),
+					Typed = Table.TransformColumnTypes(Source, {{"model_name", type text}, {"dataset", type text}, {"n_observations", Int64.Type}, {"accuracy", type number}, {"balanced_accuracy", type number}, {"precision_macro", type number}, {"recall_macro", type number}, {"f1_macro", type number}, {"f1_weighted", type number}, {"ordinal_mae", type number}, {"high_level_recall", type number}, {"high_level_precision", type number}, {"high_level_false_alert_rate", type number}, {"model_label", type text}, {"model_type", type text}, {"is_selected_model", type logical}, {"cv_f1_macro_mean", type number}, {"cv_f1_macro_std", type number}, {"hyperparameters", type text}, {"component", type text}, {"operational_status", type text}}, "en-US")
+				in
+					Typed
+

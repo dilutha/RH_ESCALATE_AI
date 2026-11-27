@@ -1,0 +1,85 @@
+/// EXPERIMENTAL ML - NOT APPROVED FOR OPERATIONAL DECISIONS. Class probabilities per prediction, model and escalation class. Source: data/powerbi/prediction_probabilities.csv.
+table 'ML Prediction Probabilities'
+	lineageTag: da929742-39b9-430c-8cf5-d6e53f89923b
+
+	column 'Prediction Date (t)'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 8298e08d-72e6-4967-bf2e-917ed0540eee
+		summarizeBy: none
+		sourceColumn: prediction_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Target Date (t+1)'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: dba140cc-ea79-4e17-9ca4-3b80dca13c62
+		summarizeBy: none
+		sourceColumn: target_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hospital
+		dataType: string
+		isHidden
+		lineageTag: 8825be98-7d7b-409b-b037-f01ddfb35688
+		summarizeBy: none
+		sourceColumn: hospital
+
+	column Period
+		dataType: string
+		lineageTag: 20059ae3-cb58-49d6-b87b-345c99f1b859
+		summarizeBy: none
+		sourceColumn: period
+
+	column 'Model Name'
+		dataType: string
+		isHidden
+		lineageTag: d7bd130d-9f84-4612-9acc-7f6ebc5fd54e
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column 'Is Selected Model'
+		dataType: boolean
+		isHidden
+		lineageTag: 7fe78ac4-b105-47e5-8a8a-827fcdea2ca6
+		summarizeBy: none
+		sourceColumn: is_selected_model
+
+	column 'Escalation Class'
+		dataType: int64
+		lineageTag: 28dc2b75-b137-494e-a5be-526b5e9038fb
+		summarizeBy: none
+		sourceColumn: escalation_class
+
+	column Probability
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4b5765fd-8317-4d6e-9f33-21943a48af3e
+		summarizeBy: none
+		sourceColumn: probability
+
+	column Component
+		dataType: string
+		isHidden
+		lineageTag: 83908051-e6f0-4110-9456-04343ac1ca14
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'Operational Status'
+		dataType: string
+		isHidden
+		lineageTag: 859e141b-ffc6-4bd9-98dc-b4069b5e7fda
+		summarizeBy: none
+		sourceColumn: operational_status
+
+	partition 'ML Prediction Probabilities' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("prediction_probabilities.csv"),
+					Typed = Table.TransformColumnTypes(Source, {{"prediction_date", type date}, {"target_date", type date}, {"hospital", type text}, {"period", type text}, {"model_name", type text}, {"is_selected_model", type logical}, {"escalation_class", Int64.Type}, {"probability", type number}, {"component", type text}, {"operational_status", type text}}, "en-US")
+				in
+					Typed
+

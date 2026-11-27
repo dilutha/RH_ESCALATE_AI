@@ -1,0 +1,862 @@
+/// All report measures, grouped by component in display folders. Rule-engine measures read rule outputs; ML measures read precomputed evaluation tables.
+table _Measures
+	lineageTag: 143553b9-d2de-435c-9ebd-06603039ac28
+
+	/// Number of hospital-day records (one row per hospital and reporting date, so no double counting).
+	measure 'Total Reporting Days' = COUNTROWS ( 'Operational Daily' )
+		formatString: #,##0
+		displayFolder: 1 Operational
+		lineageTag: 8c382fe3-4b38-40c2-97d7-fc8165130047
+
+	/// Mean of the daily bed occupancy rate (stored as a 0-1 proportion).
+	measure 'Average Bed Occupancy' = AVERAGE ( 'Operational Daily'[Bed Occupancy Rate] )
+		formatString: 0.0%
+		displayFolder: 1 Operational
+		lineageTag: aa9bfa6d-593a-4012-b1c9-5d5d89ab7f39
+
+	/// Highest daily bed occupancy rate in context.
+	measure 'Maximum Bed Occupancy' = MAX ( 'Operational Daily'[Bed Occupancy Rate] )
+		formatString: 0.0%
+		displayFolder: 1 Operational
+		lineageTag: 0ef55372-9fcc-4bc6-b08a-78f0f65982a0
+
+	/// Lowest daily bed occupancy rate in context.
+	measure 'Minimum Bed Occupancy' = MIN ( 'Operational Daily'[Bed Occupancy Rate] )
+		formatString: 0.0%
+		displayFolder: 1 Operational
+		lineageTag: 60894399-62f6-4517-8b2b-3d214f72b43f
+
+	/// Mean of the trailing 7-day occupancy indicator calculated by the Python pipeline.
+	measure 'Average 7-Day Occupancy' = AVERAGE ( 'Operational Daily'[Occupancy 7-Day Mean] )
+		formatString: 0.0%
+		displayFolder: 1 Operational
+		lineageTag: 9b5bc66e-f6c4-4249-9774-4ac4d7a8c2b5
+
+	/// Total ED attendances.
+	measure 'Total Attendances' = SUM ( 'Operational Daily'[Attendances] )
+		formatString: #,##0
+		displayFolder: 1 Operational
+		lineageTag: 28e854b7-2cb7-47ce-9cd4-d9bd9663e956
+
+	/// Mean ED attendances per reporting day.
+	measure 'Average Daily Attendances' = DIVIDE ( [Total Attendances], [Total Reporting Days] )
+		formatString: #,##0.0
+		displayFolder: 1 Operational
+		lineageTag: 85e49616-d144-4fa0-b18b-8684d894c6a9
+
+	/// Mean ambulance arrivals per reporting day.
+	measure 'Average Ambulance Arrivals' = DIVIDE ( SUM ( 'Operational Daily'[Ambulance Arrivals] ), [Total Reporting Days] )
+		formatString: #,##0.0
+		displayFolder: 1 Operational
+		lineageTag: 8c23bb50-d340-4bd3-b7ac-533c4d9babc6
+
+	/// Mean admissions per reporting day.
+	measure 'Average Admissions' = DIVIDE ( SUM ( 'Operational Daily'[Admissions] ), [Total Reporting Days] )
+		formatString: #,##0.0
+		displayFolder: 1 Operational
+		lineageTag: 0a6b5a05-5dac-489d-8891-3e8e79800df5
+
+	/// Mean beds open per reporting day.
+	measure 'Average Beds Open' = AVERAGE ( 'Operational Daily'[Beds Open] )
+		formatString: #,##0.0
+		displayFolder: 1 Operational
+		lineageTag: 8407647e-d275-4db1-bdae-33e47083be46
+
+	/// Mean beds occupied per reporting day.
+	measure 'Average Beds Occupied' = AVERAGE ( 'Operational Daily'[Beds Occupied] )
+		formatString: #,##0.0
+		displayFolder: 1 Operational
+		lineageTag: 0c1c268f-da00-4a29-8b82-47ee46024c41
+
+	/// Mean free beds (beds open minus beds occupied).
+	measure 'Average Bed Headroom' = AVERAGE ( 'Operational Daily'[Bed Headroom] )
+		formatString: #,##0.0
+		displayFolder: 1 Operational
+		lineageTag: 891b22a1-0c1b-4542-9e6f-2b0cb8a5131a
+
+	/// Mean daily count of patients waiting over 4 hours.
+	measure 'Average Waiting Over 4 Hours' = AVERAGE ( 'Operational Daily'[Patients Waiting Over 4h] )
+		formatString: #,##0.0
+		displayFolder: 1 Operational
+		lineageTag: 63bd0ded-0248-4af4-af64-d3344a1edd5e
+
+	/// Mean daily count of patients waiting over 12 hours.
+	measure 'Average Waiting Over 12 Hours' = AVERAGE ( 'Operational Daily'[Patients Waiting Over 12h] )
+		formatString: #,##0.0
+		displayFolder: 1 Operational
+		lineageTag: 50231574-75c8-464d-8b40-32e6c55adf62
+
+	/// Admissions divided by attendances.
+	measure 'Average Admission Rate' = DIVIDE ( SUM ( 'Operational Daily'[Admissions] ), [Total Attendances] )
+		formatString: 0.0%
+		displayFolder: 1 Operational
+		lineageTag: 6a7dcea5-0edf-4214-a7e1-d839f77dceaa
+
+	/// Most recent historical reporting date in the current filter context.
+	measure 'Latest Reporting Date' = MAX ( 'Operational Daily'[Date] )
+		formatString: dd mmm yyyy
+		displayFolder: 1 Operational
+		lineageTag: 2d4851ce-2a01-420e-bb67-9625b6520309
+
+	/// Days classified by the occupancy rule engine (including any data quality review days).
+	measure 'Rule Classified Days' = COUNTROWS ( 'Rule Triggers' )
+		formatString: #,##0
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 44236fce-2767-4868-b918-45383bd8ae45
+
+	/// Days the rule engine assigned Level 1 (ROUTINE).
+	measure 'Routine Escalation Days' = CALCULATE ( COUNTROWS ( 'Rule Triggers' ), 'Rule Triggers'[Rule Escalation Level] = 1 ) + 0
+		formatString: #,##0
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 3f9568d0-3ecf-4389-a984-3e6d4855614c
+
+	/// Days the rule engine assigned Level 2 (ELEVATED).
+	measure 'Elevated Escalation Days' = CALCULATE ( COUNTROWS ( 'Rule Triggers' ), 'Rule Triggers'[Rule Escalation Level] = 2 ) + 0
+		formatString: #,##0
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: a9a821b6-8511-4e9f-9d94-842ddab2a0c0
+
+	/// Days the rule engine assigned Level 3 (HIGH).
+	measure 'High Escalation Days' = CALCULATE ( COUNTROWS ( 'Rule Triggers' ), 'Rule Triggers'[Rule Escalation Level] = 3 ) + 0
+		formatString: #,##0
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: efa7de16-83d7-411b-b7a5-703673b14ddf
+
+	/// Days at rule Level 2 or Level 3.
+	measure 'Elevated or High Days' = CALCULATE ( COUNTROWS ( 'Rule Triggers' ), 'Rule Triggers'[Rule Escalation Level] >= 2 ) + 0
+		formatString: #,##0
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 3f378646-2805-4791-b868-b82e2a36f7ab
+
+	/// Days where rule R0 fired because critical inputs were missing or invalid.
+	measure 'Data Quality Review Days' = CALCULATE ( COUNTROWS ( 'Rule Triggers' ), 'Rule Triggers'[Advisory Status] = "DATA QUALITY REVIEW" ) + 0
+		formatString: #,##0
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 6dcae5f1-3c70-4299-be73-6ebe80d1ea45
+
+	/// Days whose occupancy fell inside an interval where the historical data do not identify the cut-point.
+	measure 'Boundary Uncertainty Days' = CALCULATE ( COUNTROWS ( 'Rule Triggers' ), 'Rule Triggers'[In Boundary Uncertainty Zone] = TRUE () ) + 0
+		formatString: #,##0
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 7ce614a7-c263-4b43-8c41-8ebeeeb89b10
+
+	/// Share of classified days at Level 1.
+	measure '% Routine Days' = DIVIDE ( [Routine Escalation Days], [Rule Classified Days] )
+		formatString: 0.0%
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 9965f669-e402-4c06-a36c-2fb5d02e2918
+
+	/// Share of classified days at Level 2.
+	measure '% Elevated Days' = DIVIDE ( [Elevated Escalation Days], [Rule Classified Days] )
+		formatString: 0.0%
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: b8e2c22f-8542-4841-b1d4-06c84c63561c
+
+	/// Share of classified days at Level 3.
+	measure '% High Escalation Days' = DIVIDE ( [High Escalation Days], [Rule Classified Days] )
+		formatString: 0.0%
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: dca6985d-bc51-49af-a979-c869eccb4cbe
+
+	/// Share of classified days at Level 2 or 3.
+	measure '% Elevated or High Days' = DIVIDE ( [Elevated or High Days], [Rule Classified Days] )
+		formatString: 0.0%
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: c646d3c1-3e9e-4008-ab2c-be7501396173
+
+	/// Level 3 days per 7 classified days (alert burden).
+	measure 'High Alerts Per Week' = DIVIDE ( [High Escalation Days], DIVIDE ( [Rule Classified Days], 7 ) )
+		formatString: 0.00
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 478ac8b1-3504-4d33-94ac-6f7022944dbd
+
+	/// Level 2 or 3 days per 7 classified days.
+	measure 'Elevated or High Alerts Per Week' = DIVIDE ( [Elevated or High Days], DIVIDE ( [Rule Classified Days], 7 ) )
+		formatString: 0.00
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: d1a9a5a8-b5af-48f9-a3ce-8be7b8a93439
+
+	/// Consistency check only: recorded levels were themselves set from same-day occupancy, so agreement is circular and is not validation.
+	measure 'Rule Agreement With Recorded Level' = DIVIDE ( CALCULATE ( COUNTROWS ( 'Rule Triggers' ), 'Rule Triggers'[Agrees With Recorded Level] = TRUE () ), [Rule Classified Days] )
+		formatString: 0.0%
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 332c6b3f-f576-4e40-86a9-5b8f9fca2510
+
+	/// Mean unrounded occupancy used by the rule (beds occupied / beds open).
+	measure 'Average Rule Occupancy' = AVERAGE ( 'Rule Triggers'[Occupancy Rate] )
+		formatString: 0.0%
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: d65d377a-f5a2-449c-a847-1abf552935db
+
+	/// Mean rule escalation level in context (1-3).
+	measure 'Average Rule Level' = AVERAGE ( 'Rule Triggers'[Rule Escalation Level] )
+		formatString: 0.00
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: cf920602-3711-46fd-b445-7ac604430fd0
+
+	/// Configured exclusive lower occupancy threshold of R2 (read from rule_thresholds.csv).
+	measure 'Level 2 Threshold' = CALCULATE ( MIN ( 'Rule Definitions'[Lower Threshold (Exclusive)] ), 'Rule Definitions'[Rule ID] = "R2_ELEVATED" )
+		formatString: 0.0%
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 7fa0b813-072c-41a1-909e-7be8e99468e1
+
+	/// Configured exclusive lower occupancy threshold of R3 (read from rule_thresholds.csv).
+	measure 'Level 3 Threshold' = CALCULATE ( MIN ( 'Rule Definitions'[Lower Threshold (Exclusive)] ), 'Rule Definitions'[Rule ID] = "R3_HIGH" )
+		formatString: 0.0%
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 1456de94-aa10-4e15-a4bf-abfb830fcf75
+
+	/// Latest historical date classified by the rule engine in context.
+	measure 'Latest Rule Date' = MAX ( 'Rule Triggers'[Date] )
+		formatString: dd mmm yyyy
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: a13353de-01bc-47b3-a6e7-ba978c53b450
+
+	/// Advisory status on the latest historical record in context (rule engine output).
+	measure 'Latest Advisory Status' =
+			VAR LatestDate = MAX ( 'Rule Triggers'[Date] )
+			RETURN
+			    CALCULATE ( SELECTEDVALUE ( 'Rule Triggers'[Advisory Status] ), 'Rule Triggers'[Date] = LatestDate )
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: de9dc561-e543-4fc2-bdc9-17bdc4890e8e
+
+	/// Rule fired on the latest historical record in context.
+	measure 'Latest Rule ID' =
+			VAR LatestDate = MAX ( 'Rule Triggers'[Date] )
+			RETURN
+			    CALCULATE ( SELECTEDVALUE ( 'Rule Triggers'[Rule ID] ), 'Rule Triggers'[Date] = LatestDate )
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 3231dbd4-b37f-4afe-bfab-617ca97620a8
+
+	/// Threshold condition satisfied on the latest historical record.
+	measure 'Latest Threshold Applied' =
+			VAR LatestDate = MAX ( 'Rule Triggers'[Date] )
+			RETURN
+			    CALCULATE ( SELECTEDVALUE ( 'Rule Triggers'[Threshold Applied] ), 'Rule Triggers'[Date] = LatestDate )
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: f9818ab8-70f7-407d-88fd-794860870e1f
+
+	/// Proposed management recommendation on the latest historical record (DSS guidance, not official policy).
+	measure 'Latest Recommendation' =
+			VAR LatestDate = MAX ( 'Rule Triggers'[Date] )
+			RETURN
+			    CALCULATE ( SELECTEDVALUE ( 'Rule Triggers'[Recommendation] ), 'Rule Triggers'[Date] = LatestDate )
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: e342d5cf-24a9-49b1-b81f-7c19516f191d
+
+	/// Plain-language explanation produced by the rule engine for the latest historical record.
+	measure 'Latest Rule Explanation' =
+			VAR LatestDate = MAX ( 'Rule Triggers'[Date] )
+			RETURN
+			    CALCULATE ( SELECTEDVALUE ( 'Rule Triggers'[Rule Explanation] ), 'Rule Triggers'[Date] = LatestDate )
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 9310202b-036c-4a7b-aff2-5bedfaac0038
+
+	/// Data quality status of the latest historical record.
+	measure 'Latest Data Quality Status' =
+			VAR LatestDate = MAX ( 'Rule Triggers'[Date] )
+			RETURN
+			    CALCULATE ( SELECTEDVALUE ( 'Rule Triggers'[Data Quality Status] ), 'Rule Triggers'[Date] = LatestDate )
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 4769b47c-9a6b-48e9-8b7d-a340f19272ca
+
+	/// Occupancy used by the rule on the latest historical record.
+	measure 'Latest Occupancy' =
+			VAR LatestDate = MAX ( 'Rule Triggers'[Date] )
+			RETURN
+			    CALCULATE ( AVERAGE ( 'Rule Triggers'[Occupancy Rate] ), 'Rule Triggers'[Date] = LatestDate )
+		formatString: 0.00%
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: caf3df5a-0775-4352-a2ba-545608245633
+
+	/// Rule escalation level on the latest historical record.
+	measure 'Latest Rule Level' =
+			VAR LatestDate = MAX ( 'Rule Triggers'[Date] )
+			RETURN
+			    CALCULATE ( MAX ( 'Rule Triggers'[Rule Escalation Level] ), 'Rule Triggers'[Date] = LatestDate )
+		formatString: 0
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 3ddea56b-899b-46d1-b970-c84269981518
+
+	/// Headline combining the rule level and advisory status of the latest historical record.
+	measure 'Latest Advisory Headline' =
+			VAR Lvl = [Latest Rule Level]
+			VAR AdvisoryText = [Latest Advisory Status]
+			RETURN
+			    IF ( ISBLANK ( Lvl ), AdvisoryText, "Level " & Lvl & " · " & AdvisoryText )
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: ccdc0e33-3df8-43be-82ca-1270b49e3943
+
+	/// Boundary uncertainty flag of the latest historical record.
+	measure 'Latest Boundary Status' =
+			VAR LatestDate = MAX ( 'Rule Triggers'[Date] )
+			VAR InZone = CALCULATE ( COUNTROWS ( 'Rule Triggers' ), 'Rule Triggers'[Date] = LatestDate, 'Rule Triggers'[In Boundary Uncertainty Zone] = TRUE () )
+			RETURN
+			    IF ( InZone > 0,"Inside a boundary uncertainty zone - confirm manually", "Outside boundary uncertainty zones" )
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 6fbfb24b-f081-4ba0-8eca-761be03acffc
+
+	/// Label clarifying that the advisory refers to the latest historical record.
+	measure 'Latest Record Label' = "Latest available historical record: " & FORMAT ( [Latest Rule Date], "dd mmm yyyy" ) & " (historical data – not live hospital status)"
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: de5626b3-6828-41e3-bebf-18b5d1a86b7f
+
+	/// Width of the occupancy interval between Level 1 and Level 2 observations in which the true cut-point is not identified by the data.
+	measure 'Boundary Interval 1-2 Width' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Area] = "boundary_uncertainty", 'Rule Evaluation'[Evaluation Measure] = "unidentified_interval_width_pp", 'Rule Evaluation'[Variant] = "1_to_2" )
+		formatString: 0.000" pp"
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 8bc1def4-02b5-4d27-8215-cc424c9d0df5
+
+	/// Width of the unidentified occupancy interval between Level 2 and Level 3 observations.
+	measure 'Boundary Interval 2-3 Width' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Area] = "boundary_uncertainty", 'Rule Evaluation'[Evaluation Measure] = "unidentified_interval_width_pp", 'Rule Evaluation'[Variant] = "2_to_3" )
+		formatString: 0.000" pp"
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 37be6922-debe-4b81-b65c-391b06ac0496
+
+	/// Narrative of boundary uncertainty from rule-engine outputs.
+	measure 'Boundary Uncertainty Summary' =
+			VAR Days = [Boundary Uncertainty Days]
+			RETURN
+			    IF (
+			        Days > 0,
+			        Days & " day(s) fell inside an unidentified cut-point interval - classify with caution.",
+			        "No day fell inside the unidentified cut-point intervals (L1-L2: " & FORMAT ( [Boundary Interval 1-2 Width], "0.000" ) & " pp wide; L2-L3: " & FORMAT ( [Boundary Interval 2-3 Width], "0.000" ) & " pp wide)."
+			    )
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: 598c4de2-9875-41c3-9ea0-16a3a9ec02bf
+
+	/// Narrative of the R0 data quality safeguard.
+	measure 'Data Quality Summary' =
+			VAR Days = [Data Quality Review Days]
+			RETURN
+			    IF ( Days > 0, Days & " day(s) routed to DATA QUALITY REVIEW (R0) - verify sitrep inputs.", "All classified days passed the R0 data quality checks (0 DATA QUALITY REVIEW days)." )
+		displayFolder: 2 Escalation Rule Engine
+		lineageTag: ba114556-a879-4685-9cdc-8fbd904fe649
+
+	/// Runs of consecutive HIGH days; each onset would prompt a new management review.
+	measure 'High Alert Episodes' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Measure] = "high_alert_episodes" )
+		formatString: #,##0
+		displayFolder: 3 Rule Evaluation
+		lineageTag: d6828220-aae6-4c52-9ad2-fe56d707f02b
+
+	/// Mean length of HIGH episodes (days).
+	measure 'Mean High Episode Length' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Measure] = "mean_high_episode_length" )
+		formatString: 0.00" days"
+		displayFolder: 3 Rule Evaluation
+		lineageTag: a78dabf9-9644-49b5-ac18-4a051ca8bde7
+
+	/// Longest run of consecutive HIGH days.
+	measure 'Longest High Episode' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Measure] = "longest_high_episode" )
+		formatString: 0" days"
+		displayFolder: 3 Rule Evaluation
+		lineageTag: 6ecf2259-6301-4716-a9fb-1abbc37418b6
+
+	/// Share of days whose rule level differs from the previous day (volatility).
+	measure '% Days Level Changed' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Measure] = "pct_days_level_changed_from_previous_day" )
+		formatString: 0.0" %"
+		displayFolder: 3 Rule Evaluation
+		lineageTag: 7140acd7-5161-47e6-b62a-88e2b1d887ce
+
+	/// Agreement with recorded levels reported by the rule evaluation (circular consistency check).
+	measure 'Recorded Agreement % (Evaluation)' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Measure] = "pct_agreement_with_recorded_level", ISBLANK ( 'Rule Evaluation'[Variant] ) )
+		formatString: 0.0" %"
+		displayFolder: 3 Rule Evaluation
+		lineageTag: 66b7e1b1-f785-4ce6-8b51-aa2f55f6ba4c
+
+	/// Share of days at Level 3 by month (use with Variant on the axis).
+	measure 'High Alert % by Month' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Area] = "alert_burden", 'Rule Evaluation'[Evaluation Measure] = "pct_days_high_alert_by_month" )
+		formatString: 0.0" %"
+		displayFolder: 3 Rule Evaluation
+		lineageTag: 57bffdbd-73e9-4068-8c54-add2fc464bfd
+
+	/// Share of days at Level 1 when both thresholds are shifted (Variant).
+	measure 'Threshold Shift Level 1 %' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Area] = "threshold_sensitivity", 'Rule Evaluation'[Evaluation Measure] = "pct_days_at_level", 'Rule Evaluation'[Escalation Level] = 1 )
+		formatString: 0.0" %"
+		displayFolder: 3 Rule Evaluation
+		lineageTag: dbb16652-b346-40d7-9f9d-a722a1ce5df0
+
+	/// Share of days at Level 2 when both thresholds are shifted (Variant).
+	measure 'Threshold Shift Level 2 %' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Area] = "threshold_sensitivity", 'Rule Evaluation'[Evaluation Measure] = "pct_days_at_level", 'Rule Evaluation'[Escalation Level] = 2 )
+		formatString: 0.0" %"
+		displayFolder: 3 Rule Evaluation
+		lineageTag: 1bc75f02-2135-4758-8493-8ec3cf23c369
+
+	/// Share of days at Level 3 when both thresholds are shifted (Variant).
+	measure 'Threshold Shift Level 3 %' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Area] = "threshold_sensitivity", 'Rule Evaluation'[Evaluation Measure] = "pct_days_at_level", 'Rule Evaluation'[Escalation Level] = 3 )
+		formatString: 0.0" %"
+		displayFolder: 3 Rule Evaluation
+		lineageTag: bc622e03-7a96-4007-8297-21f6bd218f6f
+
+	/// HIGH alerts per week under each threshold shift.
+	measure 'Threshold Shift High Alerts Per Week' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Area] = "threshold_sensitivity", 'Rule Evaluation'[Evaluation Measure] = "high_alerts_per_week" )
+		formatString: 0.00
+		displayFolder: 3 Rule Evaluation
+		lineageTag: b1d1c06d-e61b-48ee-8f65-61a14c003bb0
+
+	/// Agreement with recorded levels under each threshold shift.
+	measure 'Threshold Shift Agreement %' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Area] = "threshold_sensitivity", 'Rule Evaluation'[Evaluation Measure] = "pct_agreement_with_recorded_level" )
+		formatString: 0.0" %"
+		displayFolder: 3 Rule Evaluation
+		lineageTag: d9a061a8-ddb3-4dbd-b5fc-4a8657f57e2e
+
+	/// Share of days at Level 3 when occupancy is raised by Variant percentage points.
+	measure 'Occupancy Increase Level 3 %' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Area] = "occupancy_increase_sensitivity", 'Rule Evaluation'[Evaluation Measure] = "pct_days_at_level", 'Rule Evaluation'[Escalation Level] = 3 )
+		formatString: 0.0" %"
+		displayFolder: 3 Rule Evaluation
+		lineageTag: dda39434-8e48-4d4b-b315-e7f0851f7cf3
+
+	/// Share of days at Level 3 when beds open are reduced by Variant percent.
+	measure 'Capacity Reduction Level 3 %' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Area] = "capacity_reduction_sensitivity", 'Rule Evaluation'[Evaluation Measure] = "pct_days_at_level", 'Rule Evaluation'[Escalation Level] = 3 )
+		formatString: 0.0" %"
+		displayFolder: 3 Rule Evaluation
+		lineageTag: 1e4a0e60-61d2-4028-85e9-1010b62de77d
+
+	/// Median additional occupied beds needed to reach the next level (by current level).
+	measure 'Median Beds to Next Level' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Area] = "margin_to_next_level", 'Rule Evaluation'[Evaluation Measure] = "median_beds_to_next_level" )
+		formatString: 0.0" beds"
+		displayFolder: 3 Rule Evaluation
+		lineageTag: 7bc854fc-a746-47ba-8e7b-74c001daf101
+
+	/// Share of days within 5 occupied beds of the next level (by current level).
+	measure '% Days Within 5 Beds of Next Level' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Area] = "margin_to_next_level", 'Rule Evaluation'[Evaluation Measure] = "pct_days_within_5_beds_of_next_level" )
+		formatString: 0.0" %"
+		displayFolder: 3 Rule Evaluation
+		lineageTag: 57559cc3-c8b2-4fc0-ac18-53064618e723
+
+	/// Median occupancy margin to the next threshold in percentage points (by current level).
+	measure 'Median Margin to Next Threshold' = CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Area] = "margin_to_next_level", 'Rule Evaluation'[Evaluation Measure] = "median_margin_to_next_threshold_pp" )
+		formatString: 0.000" pp"
+		displayFolder: 3 Rule Evaluation
+		lineageTag: 0d639b83-6814-4094-9b74-bef35f328253
+
+	/// Median beds that would have to close (occupied held constant) to reach the target level.
+	measure 'Median Beds Closed to Reach Level' =
+			SWITCH (
+			    SELECTEDVALUE ( 'Rule Evaluation'[Escalation Level] ),
+			    2, CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Area] = "capacity_reduction_to_transition", 'Rule Evaluation'[Evaluation Measure] = "median_beds_closed_to_reach_level_2" ),
+			    3, CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Area] = "capacity_reduction_to_transition", 'Rule Evaluation'[Evaluation Measure] = "median_beds_closed_to_reach_level_3" )
+			)
+		formatString: 0.0" beds"
+		displayFolder: 3 Rule Evaluation
+		lineageTag: e22d1f9f-64ce-46a7-9750-7948d7436787
+
+	/// Minimum beds that would have to close to reach the target level.
+	measure 'Min Beds Closed to Reach Level' =
+			SWITCH (
+			    SELECTEDVALUE ( 'Rule Evaluation'[Escalation Level] ),
+			    2, CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Area] = "capacity_reduction_to_transition", 'Rule Evaluation'[Evaluation Measure] = "min_beds_closed_to_reach_level_2" ),
+			    3, CALCULATE ( SUM ( 'Rule Evaluation'[Value] ), 'Rule Evaluation'[Evaluation Area] = "capacity_reduction_to_transition", 'Rule Evaluation'[Evaluation Measure] = "min_beds_closed_to_reach_level_3" )
+			)
+		formatString: 0" beds"
+		displayFolder: 3 Rule Evaluation
+		lineageTag: 89e21f8c-0ab1-4219-a481-558fdb18e637
+
+	/// Scenario-days evaluated.
+	measure 'Scenario Days' = COUNTROWS ( 'Rule Scenario Results' )
+		formatString: #,##0
+		displayFolder: 4 Rule Scenarios
+		lineageTag: 3844a4d4-c5bc-4ef9-b8e2-c63758aecd5b
+
+	/// Scenario-days classified Level 1 by the rule engine.
+	measure 'Scenario Level 1 Days' = CALCULATE ( COUNTROWS ( 'Rule Scenario Results' ), 'Rule Scenario Results'[Scenario Rule Level] = 1 ) + 0
+		formatString: #,##0
+		displayFolder: 4 Rule Scenarios
+		lineageTag: d4700f3a-2dd3-45f6-b982-51e0c55e1afc
+
+	/// Scenario-days classified Level 2 by the rule engine.
+	measure 'Scenario Level 2 Days' = CALCULATE ( COUNTROWS ( 'Rule Scenario Results' ), 'Rule Scenario Results'[Scenario Rule Level] = 2 ) + 0
+		formatString: #,##0
+		displayFolder: 4 Rule Scenarios
+		lineageTag: fe37022e-81db-4978-af55-1bd9efeafcec
+
+	/// Scenario-days classified Level 3 by the rule engine.
+	measure 'Scenario Level 3 Days' = CALCULATE ( COUNTROWS ( 'Rule Scenario Results' ), 'Rule Scenario Results'[Scenario Rule Level] = 3 ) + 0
+		formatString: #,##0
+		displayFolder: 4 Rule Scenarios
+		lineageTag: 0b7a9193-614a-4310-b836-88ec8b6c278b
+
+	/// Share of scenario-days at Level 3.
+	measure 'Scenario % High Days' = DIVIDE ( [Scenario Level 3 Days], [Scenario Days] )
+		formatString: 0.0%
+		displayFolder: 4 Rule Scenarios
+		lineageTag: 6224cfd3-94ca-4ed1-8e62-e706f825a307
+
+	/// Share of scenario-days at Level 2 or 3.
+	measure 'Scenario % Elevated or High Days' = DIVIDE ( [Scenario Level 2 Days] + [Scenario Level 3 Days], [Scenario Days] )
+		formatString: 0.0%
+		displayFolder: 4 Rule Scenarios
+		lineageTag: 55a79085-0b0a-4a26-81d6-3856a5ab6f9e
+
+	/// Scenario-days where occupied beds exceed beds open.
+	measure 'Scenario Days Exceeding Capacity' = CALCULATE ( COUNTROWS ( 'Rule Scenario Results' ), 'Rule Scenario Results'[Capacity Shortfall Beds] > 0 ) + 0
+		formatString: #,##0
+		displayFolder: 4 Rule Scenarios
+		lineageTag: 2502d7ef-328c-4556-b563-5747f3eaa613
+
+	/// Mean occupied beds above capacity per scenario-day.
+	measure 'Average Capacity Shortfall Beds' = AVERAGE ( 'Rule Scenario Results'[Capacity Shortfall Beds] )
+		formatString: #,##0.0
+		displayFolder: 4 Rule Scenarios
+		lineageTag: 1b5c97d6-8a42-4289-b722-ba4bba10977c
+
+	/// Scenario-days whose rule level is higher than under historical conditions.
+	measure 'Scenario Escalated Days' = CALCULATE ( COUNTROWS ( 'Rule Scenario Results' ), 'Rule Scenario Results'[Escalated vs Original] = TRUE () ) + 0
+		formatString: #,##0
+		displayFolder: 4 Rule Scenarios
+		lineageTag: 387ec53a-118f-4724-a4a8-f07586504a50
+
+	/// Share of scenario-days escalated relative to the historical rule level.
+	measure 'Scenario % Escalated vs Baseline' = DIVIDE ( [Scenario Escalated Days], [Scenario Days] )
+		formatString: 0.0%
+		displayFolder: 4 Rule Scenarios
+		lineageTag: c6b4c629-4f00-4e6f-ba81-47dd911fca4a
+
+	/// Mean scenario occupancy (can exceed 100% when occupied beds exceed reduced capacity).
+	measure 'Average Scenario Occupancy' = AVERAGE ( 'Rule Scenario Results'[Scenario Occupancy] )
+		formatString: 0.0%
+		displayFolder: 4 Rule Scenarios
+		lineageTag: d94cc7d8-e536-4499-9636-0cd4a2fecc6f
+
+	/// Scenario type and assumptions exported with the rule stress tests.
+	measure 'Scenario Assumptions' =
+			VAR TypeText = SELECTEDVALUE ( 'Rule Scenario Results'[Scenario Type] )
+			VAR Assumption = SELECTEDVALUE ( 'Rule Scenario Results'[Assumptions] )
+			RETURN
+			    IF ( NOT ISBLANK ( TypeText ), UPPER ( TypeText ) & ". " ) & Assumption
+		displayFolder: 4 Rule Scenarios
+		lineageTag: 186b16e0-cdea-4a91-8e45-43f32d51fa80
+
+	/// Level 3 days under the S0 baseline scenario.
+	measure 'Baseline High Days' = CALCULATE ( [Scenario Level 3 Days], REMOVEFILTERS ( 'Rule Scenario Results'[Scenario ID], 'Rule Scenario Results'[Scenario], 'Rule Scenario Results'[Scenario Group], 'Rule Scenario Results'[Scenario Order], 'Rule Scenario Results'[Occupancy Increase (pp)], 'Rule Scenario Results'[Capacity Reduction (%)] ), 'Rule Scenario Results'[Scenario ID] = "S0" )
+		formatString: #,##0
+		displayFolder: 4 Rule Scenarios
+		lineageTag: 152e4c8b-245a-42a8-a024-3a2c649144f9
+
+	/// Additional Level 3 days compared with the S0 baseline.
+	measure 'Change in High Days vs Baseline' = [Scenario Level 3 Days] - [Baseline High Days]
+		formatString: +#,##0;-#,##0;0
+		displayFolder: 4 Rule Scenarios
+		lineageTag: 9909843d-e52f-41a9-a48c-fc305985e08d
+
+	/// Change in the share of Level 3 days versus S0, in percentage points.
+	measure 'Change in % High Days vs Baseline' =
+			VAR BaselinePct = CALCULATE ( [Scenario % High Days], REMOVEFILTERS ( 'Rule Scenario Results'[Scenario ID], 'Rule Scenario Results'[Scenario], 'Rule Scenario Results'[Scenario Group], 'Rule Scenario Results'[Scenario Order], 'Rule Scenario Results'[Occupancy Increase (pp)], 'Rule Scenario Results'[Capacity Reduction (%)] ), 'Rule Scenario Results'[Scenario ID] = "S0" )
+			RETURN
+			    ( [Scenario % High Days] - BaselinePct ) * 100
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: 4 Rule Scenarios
+		lineageTag: 575e5303-bef9-4293-8a6d-a86a0a5018f1
+
+	/// EXPERIMENTAL. Test-period accuracy of the selected model (from model_comparison.csv).
+	measure 'Experimental Model Accuracy' =
+			CALCULATE (
+			    MAX ( 'ML Model Comparison'[Accuracy] ),
+			    REMOVEFILTERS ( 'ML Models' ),
+			    REMOVEFILTERS ( 'ML Dataset' ),
+			    REMOVEFILTERS ( 'ML Model Comparison' ),
+			    'ML Model Comparison'[Is Selected Model] = TRUE (),
+			    'ML Model Comparison'[Dataset] = "test"
+			)
+		formatString: 0.000
+		displayFolder: 5 Experimental ML
+		lineageTag: a3ebe6db-40e3-453c-ac6a-658dfba473ba
+
+	/// EXPERIMENTAL. Test-period balanced accuracy of the selected model.
+	measure 'Experimental Model Balanced Accuracy' =
+			CALCULATE (
+			    MAX ( 'ML Model Comparison'[Balanced Accuracy] ),
+			    REMOVEFILTERS ( 'ML Models' ),
+			    REMOVEFILTERS ( 'ML Dataset' ),
+			    REMOVEFILTERS ( 'ML Model Comparison' ),
+			    'ML Model Comparison'[Is Selected Model] = TRUE (),
+			    'ML Model Comparison'[Dataset] = "test"
+			)
+		formatString: 0.000
+		displayFolder: 5 Experimental ML
+		lineageTag: de98cb0c-153d-4203-9334-328fcc4d523e
+
+	/// EXPERIMENTAL. Test-period macro-F1 of the selected model.
+	measure 'Experimental Model Macro-F1' =
+			CALCULATE (
+			    MAX ( 'ML Model Comparison'[Macro-F1] ),
+			    REMOVEFILTERS ( 'ML Models' ),
+			    REMOVEFILTERS ( 'ML Dataset' ),
+			    REMOVEFILTERS ( 'ML Model Comparison' ),
+			    'ML Model Comparison'[Is Selected Model] = TRUE (),
+			    'ML Model Comparison'[Dataset] = "test"
+			)
+		formatString: 0.000
+		displayFolder: 5 Experimental ML
+		lineageTag: b9ba10a5-50e3-4691-9b5d-351af1e20cdf
+
+	/// EXPERIMENTAL. Test macro-F1 permutation-test p-value from models/model_metadata.json; values >= 0.05 mean skill is not distinguishable from chance.
+	measure 'Permutation Test p-value' = MAX ( 'ML Governance'[Test Permutation p-value] )
+		formatString: 0.000
+		displayFolder: 5 Experimental ML
+		lineageTag: 830de590-5832-428f-90bb-f398343cb834
+
+	/// Readable name of the model selected on validation macro-F1.
+	measure 'Selected Model Name' =
+			CALCULATE (
+			    SELECTEDVALUE ( 'ML Models'[Model] ),
+			    REMOVEFILTERS ( 'ML Models' ),
+			    'ML Models'[Is Selected Model] = TRUE ()
+			)
+		displayFolder: 5 Experimental ML
+		lineageTag: faf73bbd-9b20-4740-b4f1-f69af66fa7c7
+
+	/// Whether all ML skill criteria were met (from model_metadata.json).
+	measure 'Predictive Skill Demonstrated' = IF ( SELECTEDVALUE ( 'ML Governance'[Predictive Skill Demonstrated] ), "Yes", "No" )
+		displayFolder: 5 Experimental ML
+		lineageTag: df0ca1f2-9e48-4844-82a0-aee87005f8ed
+
+	/// Governance approval status of the ML component.
+	measure 'Approved for Operational Use' = IF ( SELECTEDVALUE ( 'ML Governance'[Approved for Operational Use] ), "Yes", "No - experimental only" )
+		displayFolder: 5 Experimental ML
+		lineageTag: 01d0f764-1847-4ec3-977f-f988ea69940f
+
+	/// Governance status string exported by the pipeline.
+	measure 'ML Operational Status' = SELECTEDVALUE ( 'ML Governance'[Operational Status] )
+		displayFolder: 5 Experimental ML
+		lineageTag: 68d292a1-b4d3-4e3c-886c-ba07ffdca47e
+
+	/// Narrative skill assessment built from model_metadata.json.
+	measure 'ML Skill Assessment' =
+			VAR P = [Permutation Test p-value]
+			RETURN
+			    "Predictive skill demonstrated: " & [Predictive Skill Demonstrated]
+			        & ". Test macro-F1 permutation p-value = " & FORMAT ( P, "0.000" )
+			        & IF ( P >= 0.05, " (not significant at 0.05). ", " (below 0.05). " )
+			        & SELECTEDVALUE ( 'ML Governance'[Approval Rationale] )
+			        & " Selected on " & SELECTEDVALUE ( 'ML Governance'[Selection Metric] )
+			        & "; best candidate by training CV was " & SELECTEDVALUE ( 'ML Governance'[Best Candidate by Training CV] ) & "."
+		displayFolder: 5 Experimental ML
+		lineageTag: 3bc26b3b-95c2-4ff1-950b-47ac70c021c1
+
+	/// Number of predictions in each actual x predicted cell.
+	measure 'Confusion Count' = SUM ( 'ML Confusion Matrix'[Count] )
+		formatString: #,##0
+		displayFolder: 5 Experimental ML
+		lineageTag: e6d801cb-d87d-471b-9066-71afd20c2378
+
+	/// Precomputed metric value (use with Metric / Escalation Class).
+	measure 'Metric Value' = SUM ( 'ML Evaluation Metrics'[Value] )
+		formatString: 0.000
+		displayFolder: 5 Experimental ML
+		lineageTag: e9266141-ee5c-40b3-971f-e58bec635444
+
+	/// Mean decrease in score when the feature is permuted (associational, not causal).
+	measure 'Mean Permutation Importance' = AVERAGE ( 'ML Feature Importance'[Importance] )
+		formatString: 0.0000
+		displayFolder: 5 Experimental ML
+		lineageTag: b85b16eb-d306-46ae-ab75-71b70513331f
+
+	/// Mean absolute SHAP contribution to the explained class probability.
+	measure 'Mean Absolute SHAP' = AVERAGEX ( 'ML SHAP Explanations', ABS ( 'ML SHAP Explanations'[SHAP Value] ) )
+		formatString: 0.0000
+		displayFolder: 5 Experimental ML
+		lineageTag: 8ea92b95-b908-4928-aab8-34c74c974000
+
+	/// Signed SHAP contribution (positive raises, negative lowers the explained class probability).
+	measure 'Total SHAP Contribution' = SUM ( 'ML SHAP Explanations'[SHAP Value] )
+		formatString: 0.0000
+		displayFolder: 5 Experimental ML
+		lineageTag: 2d4e10f6-f71e-448c-9bcc-c1cf10dc31a8
+
+	/// Mean predicted probability (experimental).
+	measure 'Average Class Probability' = AVERAGE ( 'ML Prediction Probabilities'[Probability] )
+		formatString: 0.0%
+		displayFolder: 5 Experimental ML
+		lineageTag: 27da57ea-47af-4580-87ec-2a42cbb30819
+
+	/// Row-level share of correct predictions for exploration only; official metrics come from ML Model Comparison.
+	measure 'ML Prediction Accuracy (rows)' = DIVIDE ( CALCULATE ( COUNTROWS ( 'ML Predictions' ), 'ML Predictions'[Is Correct] = TRUE () ), CALCULATE ( COUNTROWS ( 'ML Predictions' ), NOT ISBLANK ( 'ML Predictions'[Is Correct] ) ) )
+		formatString: 0.0%
+		displayFolder: 5 Experimental ML
+		lineageTag: 4de23e72-b2cb-4e2f-8fa2-d6ea3a3091b6
+
+	/// Header label for the historical data period.
+	measure 'Data Period Label' =
+			VAR PeriodStart = CALCULATE ( MIN ( 'Operational Daily'[Date] ), REMOVEFILTERS () )
+			VAR PeriodEnd = CALCULATE ( MAX ( 'Operational Daily'[Date] ), REMOVEFILTERS () )
+			RETURN
+			    "Historical sitrep record " & FORMAT ( PeriodStart, "d mmm yyyy" ) & " - " & FORMAT ( PeriodEnd, "d mmm yyyy" )
+			        & "  |  Latest historical reporting date: " & FORMAT ( PeriodEnd, "d mmm yyyy" )
+		displayFolder: 6 Labels and Colours
+		lineageTag: 43f52127-5ca2-4cdb-86f0-8997c7c323e2
+
+	/// Colour for the rule engine advisory status in context (maps the exported status text; does not recompute levels).
+	measure 'Advisory Colour' =
+			SWITCH (
+			    SELECTEDVALUE ( 'Rule Triggers'[Advisory Status] ),
+			    "ROUTINE", "#2E7D32",
+			    "ELEVATED", "#B07D00",
+			    "HIGH", "#C62828",
+			    "DATA QUALITY REVIEW", "#5C6B7A",
+			    "#1F3A5F"
+			)
+		displayFolder: 6 Labels and Colours
+		lineageTag: 1e53f64e-52da-414c-9925-c32543d0ca2d
+
+	/// Colour for the latest historical advisory status.
+	measure 'Latest Advisory Colour' =
+			SWITCH (
+			    [Latest Advisory Status],
+			    "ROUTINE", "#2E7D32",
+			    "ELEVATED", "#B07D00",
+			    "HIGH", "#C62828",
+			    "DATA QUALITY REVIEW", "#5C6B7A",
+			    "#1F3A5F"
+			)
+		displayFolder: 6 Labels and Colours
+		lineageTag: 484668e5-3822-4932-986d-713b7c146dee
+
+	/// Advisory status of the date in context (rule engine output).
+	measure 'Daily Advisory Status' = SELECTEDVALUE ( 'Rule Triggers'[Advisory Status] )
+		displayFolder: 6 Labels and Colours
+		lineageTag: 631e3ca8-d52a-43f5-9aa8-9ea06f0b44a5
+
+	/// Rule fired on the date in context.
+	measure 'Daily Rule ID' = SELECTEDVALUE ( 'Rule Triggers'[Rule ID] )
+		displayFolder: 6 Labels and Colours
+		lineageTag: dff68a54-2932-4a26-8b3a-c7152044d631
+
+	/// Attendances on the date in context.
+	measure 'Daily Attendances' = SUM ( 'Operational Daily'[Attendances] )
+		formatString: #,##0
+		displayFolder: 6 Labels and Colours
+		lineageTag: 222a0a05-60db-4f0a-8174-440b7057569a
+
+	/// Admissions on the date in context.
+	measure 'Daily Admissions' = SUM ( 'Operational Daily'[Admissions] )
+		formatString: #,##0
+		displayFolder: 6 Labels and Colours
+		lineageTag: 0194bfce-fc73-41ac-bd92-81085b432147
+
+	/// Bed occupancy on the date in context.
+	measure 'Daily Occupancy' = AVERAGE ( 'Operational Daily'[Bed Occupancy Rate] )
+		formatString: 0.0%
+		displayFolder: 6 Labels and Colours
+		lineageTag: e2196e18-d29b-49da-921a-09f51838732d
+
+	/// Patients waiting over 4 hours on the date in context.
+	measure 'Daily Waiting Over 4h' = SUM ( 'Operational Daily'[Patients Waiting Over 4h] )
+		formatString: #,##0
+		displayFolder: 6 Labels and Colours
+		lineageTag: 3650957d-83f1-4a4f-8ce8-6cc0fb849176
+
+	/// Header label: the fixed historical period covered by the data (not live data).
+	measure 'Reporting Period Label' =
+			VAR PeriodStart = CALCULATE ( MIN ( 'Operational Daily'[Date] ), REMOVEFILTERS () )
+			VAR PeriodEnd = CALCULATE ( MAX ( 'Operational Daily'[Date] ), REMOVEFILTERS () )
+			RETURN
+			    "Historical reporting period: " & FORMAT ( PeriodStart, "dd mmm yyyy" ) & " – " & FORMAT ( PeriodEnd, "dd mmm yyyy" )
+		displayFolder: 6 Labels and Colours
+		lineageTag: f6aa20ce-ea78-4974-9101-8ea8808f15be
+
+	/// Page footer shown on every page.
+	measure 'Footer Label' =
+			VAR PeriodStart = CALCULATE ( MIN ( 'Operational Daily'[Date] ), REMOVEFILTERS () )
+			VAR PeriodEnd = CALCULATE ( MAX ( 'Operational Daily'[Date] ), REMOVEFILTERS () )
+			RETURN
+			    "Historical operational data  |  " & FORMAT ( PeriodStart, "dd mmm yyyy" ) & " – " & FORMAT ( PeriodEnd, "dd mmm yyyy" )
+			        & "  |  Advisory system – not official hospital policy"
+		displayFolder: 6 Labels and Colours
+		lineageTag: 0b7e7fe7-d319-4514-92af-8ab9cc852d8e
+
+	/// Explains the denominator of RED alert days per week.
+	measure 'High Alerts Per Week Basis' =
+			VAR HighDays = [High Escalation Days]
+			VAR Days = [Rule Classified Days]
+			RETURN
+			    FORMAT ( HighDays, "0" ) & " RED days ÷ " & FORMAT ( DIVIDE ( Days, 7 ), "0.0" ) & " weeks (" & FORMAT ( Days, "0" ) & " classified days ÷ 7)"
+		displayFolder: 3 Rule Evaluation
+		lineageTag: 4e79f102-271e-4c61-8797-7ff2af9e5876
+
+	/// Unique historical calendar days in the current scenario filter (180 per scenario).
+	measure 'Scenario Calendar Days' = DISTINCTCOUNT ( 'Rule Scenario Results'[Date] )
+		formatString: #,##0
+		displayFolder: 4 Rule Scenarios
+		lineageTag: 88eb6212-4ff9-4958-a6f6-c5668447c982
+
+	/// Scenario-day records in the current filter (180 per scenario; 1,800 across all ten scenarios).
+	measure 'Scenario Records' = COUNTROWS ( 'Rule Scenario Results' )
+		formatString: #,##0
+		displayFolder: 4 Rule Scenarios
+		lineageTag: 9e48bcc8-9f69-4559-803d-6563d7d42268
+
+	/// States which scenario the KPI cards describe and the unit counted.
+	measure 'Selected Scenario Label' =
+			IF (
+			    HASONEVALUE ( 'Rule Scenario Results'[Scenario] ),
+			    "Showing: " & VALUES ( 'Rule Scenario Results'[Scenario] ) & "  (" & FORMAT ( [Scenario Calendar Days], "0" ) & " historical days)",
+			    "Showing: all scenarios combined – " & FORMAT ( [Scenario Records], "#,##0" ) & " scenario-day records, not real hospital days"
+			)
+		displayFolder: 4 Rule Scenarios
+		lineageTag: 91246f56-e311-4211-a093-ebb898a321ba
+
+	/// EXPERIMENTAL. Test accuracy of always predicting the most common class (from model_comparison.csv).
+	measure 'Majority Class Reference Accuracy' =
+			CALCULATE (
+			    MAX ( 'ML Model Comparison'[Accuracy] ),
+			    REMOVEFILTERS ( 'ML Models' ),
+			    REMOVEFILTERS ( 'ML Dataset' ),
+			    REMOVEFILTERS ( 'ML Model Comparison' ),
+			    'ML Model Comparison'[Model Name] = "majority_class_reference",
+			    'ML Model Comparison'[Dataset] = "test"
+			)
+		formatString: 0.000
+		displayFolder: 5 Experimental ML
+		lineageTag: d3951fa5-3d5d-46cc-b407-1dbaf173c3fb
+
+	/// EXPERIMENTAL. Number of test-period observations used to evaluate the selected model.
+	measure 'ML Test Observations' =
+			CALCULATE (
+			    MAX ( 'ML Model Comparison'[Observations] ),
+			    REMOVEFILTERS ( 'ML Models' ),
+			    REMOVEFILTERS ( 'ML Dataset' ),
+			    REMOVEFILTERS ( 'ML Model Comparison' ),
+			    'ML Model Comparison'[Is Selected Model] = TRUE (),
+			    'ML Model Comparison'[Dataset] = "test"
+			)
+		formatString: #,##0
+		displayFolder: 5 Experimental ML
+		lineageTag: f8b640dc-2c52-462c-8a98-2bb8d6b3b33c
+
+	/// EXPERIMENTAL. Plain-language evaluation context: test size, majority-class reference and permutation p-value.
+	measure 'ML Evaluation Note' =
+			VAR TestStart = CALCULATE ( MIN ( 'ML Predictions'[Target Date (t+1)] ), REMOVEFILTERS (), 'ML Predictions'[Period] = "test" )
+			VAR TestEnd = CALCULATE ( MAX ( 'ML Predictions'[Target Date (t+1)] ), REMOVEFILTERS (), 'ML Predictions'[Period] = "test" )
+			RETURN
+			    "Evaluated on only " & FORMAT ( [ML Test Observations], "0" ) & " test days (" & FORMAT ( TestStart, "dd mmm yyyy" ) & " – " & FORMAT ( TestEnd, "dd mmm yyyy" ) & ").  "
+			        & "Accuracy " & FORMAT ( [Experimental Model Accuracy], "0.000" ) & " vs " & FORMAT ( [Majority Class Reference Accuracy], "0.000" )
+			        & " for always predicting the most common level (" & FORMAT ( [Majority Class Reference Accuracy], "0.0%" ) & ").  "
+			        & "Permutation test p = " & FORMAT ( [Permutation Test p-value], "0.000" ) & "."
+		displayFolder: 5 Experimental ML
+		lineageTag: 5e013bb6-a04c-4c92-a817-f16427816bc6
+
+	/// EXPERIMENTAL. Row label for the model comparison table; "best evaluated candidate" never means approved for use.
+	measure 'Model Status Label' =
+			VAR M = SELECTEDVALUE ( 'ML Model Comparison'[Model Name] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( M ), BLANK (),
+			        SELECTEDVALUE ( 'ML Model Comparison'[Is Selected Model] ) = TRUE (), "Best evaluated candidate – not operationally approved",
+			        M IN { "majority_class_reference", "persistence_baseline" }, "Simple reference for comparison",
+			        "Evaluated candidate"
+			    )
+		displayFolder: 5 Experimental ML
+		lineageTag: 330b56f7-00cf-4d92-80a7-6541e2faa8c6
+
+	column Dummy
+		dataType: string
+		isHidden
+		lineageTag: dc725047-312d-46ab-8b0a-dcbe5cdb1eb6
+		summarizeBy: none
+		sourceColumn: [Dummy]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Dummy", "" )
+

@@ -1,0 +1,222 @@
+/// PRIMARY DSS. Daily occupancy-rule classification produced by src/rule_engine.py: rule fired, threshold, advisory, recommendation, data quality, boundary uncertainty and explanation. Advisory classifications, not validated hospital policy. Source: data/powerbi/rule_based_triggers.csv.
+table 'Rule Triggers'
+	lineageTag: de546a73-c4f1-4c5a-aea2-6904ac8f8d55
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 1e376c98-c602-472b-9ca3-e9fefb8b3702
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hospital
+		dataType: string
+		isHidden
+		lineageTag: 611b1b42-59b7-4bfe-9134-82f2ba562b72
+		summarizeBy: none
+		sourceColumn: hospital
+
+	column 'Beds Open'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 28f6cb37-07e9-4e22-adc7-907f26584d35
+		summarizeBy: none
+		sourceColumn: beds_open
+
+	column 'Beds Occupied'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 614eddb7-9dc2-4e29-9180-b826c9a61c95
+		summarizeBy: none
+		sourceColumn: beds_occupied
+
+	column 'Reported Occupancy Rate'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: fbcf36db-2bd7-4c9f-bc58-bf00a32bebd2
+		summarizeBy: none
+		sourceColumn: reported_occupancy_rate
+
+	column 'Occupancy Rate'
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 8319c574-89b4-4be6-8179-f263ca53e8e2
+		summarizeBy: none
+		sourceColumn: occupancy_rate
+
+	column 'Occupancy Source'
+		dataType: string
+		isHidden
+		lineageTag: 117f6c70-3260-49fa-84f4-504f8774fa82
+		summarizeBy: none
+		sourceColumn: occupancy_source
+
+	column 'Data Quality Status'
+		dataType: string
+		lineageTag: 906e9b3e-8cdb-428e-924c-57ad561f34a2
+		summarizeBy: none
+		sourceColumn: data_quality_status
+
+	column 'Data Quality Issues'
+		dataType: string
+		lineageTag: 0326965a-df81-4c43-803b-a1b6388b7f75
+		summarizeBy: none
+		sourceColumn: data_quality_issues
+
+	column 'Patients Waiting Over 4h'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: c9ff51c0-e6d7-4784-8af6-441c71347fa4
+		summarizeBy: none
+		sourceColumn: patients_waiting_over_4h
+
+	column '4h Wait Historical Percentile'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 73d32faf-28f1-4992-9814-7cba0a6d041a
+		summarizeBy: none
+		sourceColumn: wait_4h_historical_percentile
+
+	column 'Patients Waiting Over 12h'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 26437b82-cd63-4425-a53a-a75badec90fa
+		summarizeBy: none
+		sourceColumn: patients_waiting_over_12h
+
+	column '12h Wait Historical Percentile'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 6eb7c695-3491-4320-9a17-1ee66a2169cc
+		summarizeBy: none
+		sourceColumn: wait_12h_historical_percentile
+
+	column 'Rule ID'
+		dataType: string
+		lineageTag: 99e65032-f9cd-4f6f-bf68-d40ddf90cda0
+		summarizeBy: none
+		sourceColumn: rule_id
+
+	column 'Rule Escalation Level'
+		dataType: int64
+		lineageTag: 4e9b1569-36f8-4290-a3c2-4bfe37a26170
+		summarizeBy: none
+		sourceColumn: rule_escalation_level
+
+	column 'Lower Threshold (Exclusive)'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 48fd9dc2-d0c8-4d0b-9e09-b4980f56485c
+		summarizeBy: none
+		sourceColumn: lower_threshold
+
+	column 'Upper Threshold (Inclusive)'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ff791b90-50ce-469a-b6ac-4085d7d9df0d
+		summarizeBy: none
+		sourceColumn: upper_threshold
+
+	column 'Threshold Applied'
+		dataType: string
+		lineageTag: 3109ad04-32d8-4e6c-a364-8baea0bfeb07
+		summarizeBy: none
+		sourceColumn: threshold_applied
+
+	column 'Advisory Status'
+		dataType: string
+		lineageTag: 8e8cc47d-8ff7-4848-9ae4-e71eaf538627
+		summarizeBy: none
+		sourceColumn: advisory_status
+
+	column Recommendation
+		dataType: string
+		lineageTag: 60fb82d6-97e2-47b1-87a4-bc0c5e9c5a5f
+		summarizeBy: none
+		sourceColumn: recommendation
+
+	column 'Margin Above Lower Threshold (pp)'
+		dataType: double
+		formatString: 0.000" pp"
+		lineageTag: 717d9e97-444f-4061-af86-d94983fc0c0e
+		summarizeBy: none
+		sourceColumn: margin_above_lower_threshold_pp
+
+	column 'Margin to Next Threshold (pp)'
+		dataType: double
+		formatString: 0.000" pp"
+		lineageTag: 65c9e0cc-f274-4a55-a0b5-9f0d9fc7d377
+		summarizeBy: none
+		sourceColumn: margin_to_next_threshold_pp
+
+	column 'Beds to Level 2'
+		dataType: double
+		formatString: #,##0
+		lineageTag: 261c2945-e7bb-4ade-a5b0-e6d5f760f824
+		summarizeBy: none
+		sourceColumn: beds_to_level_2
+
+	column 'Capacity Cut Beds to Level 2'
+		dataType: double
+		formatString: #,##0
+		lineageTag: cd988de5-062b-4b6f-b3df-1f7b73d59a24
+		summarizeBy: none
+		sourceColumn: capacity_cut_beds_to_level_2
+
+	column 'Beds to Level 3'
+		dataType: double
+		formatString: #,##0
+		lineageTag: 372ee05f-c649-40d6-944c-c6652c7b3522
+		summarizeBy: none
+		sourceColumn: beds_to_level_3
+
+	column 'Capacity Cut Beds to Level 3'
+		dataType: double
+		formatString: #,##0
+		lineageTag: 0a93fb8f-5816-4c96-a8b1-718a7312d3e2
+		summarizeBy: none
+		sourceColumn: capacity_cut_beds_to_level_3
+
+	column 'In Boundary Uncertainty Zone'
+		dataType: boolean
+		lineageTag: 32a0ef89-d9e9-4f96-9373-ea730296519f
+		summarizeBy: none
+		sourceColumn: in_boundary_uncertainty_zone
+
+	column 'Rule Explanation'
+		dataType: string
+		lineageTag: a572f119-a3ba-4258-ac64-efc94eb03f5f
+		summarizeBy: none
+		sourceColumn: rule_explanation
+
+	column Component
+		dataType: string
+		isHidden
+		lineageTag: 78300909-187a-456c-bdf0-895ed2d86eed
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'Recorded Escalation Level'
+		dataType: int64
+		lineageTag: d8ae187a-c9fd-4191-b506-04fe683fd359
+		summarizeBy: none
+		sourceColumn: recorded_escalation_level
+
+	column 'Agrees With Recorded Level'
+		dataType: boolean
+		lineageTag: 8bf43af5-9fad-4f30-8159-125e3b8d1c2a
+		summarizeBy: none
+		sourceColumn: agrees_with_recorded_level
+
+	partition 'Rule Triggers' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("rule_based_triggers.csv"),
+					Typed = Table.TransformColumnTypes(Source, {{"date", type date}, {"hospital", type text}, {"beds_open", Int64.Type}, {"beds_occupied", Int64.Type}, {"reported_occupancy_rate", type number}, {"occupancy_rate", type number}, {"occupancy_source", type text}, {"data_quality_status", type text}, {"data_quality_issues", type text}, {"patients_waiting_over_4h", Int64.Type}, {"wait_4h_historical_percentile", type number}, {"patients_waiting_over_12h", Int64.Type}, {"wait_12h_historical_percentile", type number}, {"rule_id", type text}, {"rule_escalation_level", Int64.Type}, {"lower_threshold", type number}, {"upper_threshold", type number}, {"threshold_applied", type text}, {"advisory_status", type text}, {"recommendation", type text}, {"margin_above_lower_threshold_pp", type number}, {"margin_to_next_threshold_pp", type number}, {"beds_to_level_2", type number}, {"capacity_cut_beds_to_level_2", type number}, {"beds_to_level_3", type number}, {"capacity_cut_beds_to_level_3", type number}, {"in_boundary_uncertainty_zone", type logical}, {"rule_explanation", type text}, {"component", type text}, {"recorded_escalation_level", Int64.Type}, {"agrees_with_recorded_level", type logical}}, "en-US")
+				in
+					Typed
+

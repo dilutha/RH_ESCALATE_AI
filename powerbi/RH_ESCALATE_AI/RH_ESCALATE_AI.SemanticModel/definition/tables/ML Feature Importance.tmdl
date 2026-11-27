@@ -1,0 +1,66 @@
+/// EXPERIMENTAL ML - NOT APPROVED FOR OPERATIONAL DECISIONS. Global permutation importance of each engineered feature for the selected model. Associational, not causal. Source: data/powerbi/feature_importance.csv.
+table 'ML Feature Importance'
+	lineageTag: 1c5271c9-bfd7-4143-bdae-f4daf8e05518
+
+	column Feature
+		dataType: string
+		lineageTag: e55723e2-028d-4745-8b3d-7d024f1923f4
+		summarizeBy: none
+		sourceColumn: feature
+
+	column Importance
+		dataType: double
+		formatString: 0.0000
+		lineageTag: b8cb4112-123d-46a9-af9d-407fb342deeb
+		summarizeBy: none
+		sourceColumn: importance
+
+	column 'Importance Std'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 5bdfed58-7e80-48b7-befd-d500337fe30f
+		summarizeBy: none
+		sourceColumn: importance_std
+
+	column Method
+		dataType: string
+		lineageTag: 9f0a50f6-7c14-4a91-b5bf-5363ceeac783
+		summarizeBy: none
+		sourceColumn: method
+
+	column Rank
+		dataType: int64
+		lineageTag: 645cc0e5-bb5b-4431-9b3d-a6875450e129
+		summarizeBy: none
+		sourceColumn: rank
+
+	column 'Model Name'
+		dataType: string
+		isHidden
+		lineageTag: c8536722-46d3-40c9-9c20-a0a05526fafe
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column Component
+		dataType: string
+		isHidden
+		lineageTag: 03892df0-94eb-4741-9a9a-5b4c367b3b64
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'Operational Status'
+		dataType: string
+		isHidden
+		lineageTag: fa5f1cac-11f6-452a-8e11-3e1d692fc358
+		summarizeBy: none
+		sourceColumn: operational_status
+
+	partition 'ML Feature Importance' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("feature_importance.csv"),
+					Typed = Table.TransformColumnTypes(Source, {{"feature", type text}, {"importance", type number}, {"importance_std", type number}, {"method", type text}, {"rank", Int64.Type}, {"model_name", type text}, {"component", type text}, {"operational_status", type text}}, "en-US")
+				in
+					Typed
+

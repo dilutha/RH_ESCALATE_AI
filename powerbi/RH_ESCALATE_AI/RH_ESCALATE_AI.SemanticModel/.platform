@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "RH_ESCALATE_AI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c1a7e0d2-5b8f-4c39-9a61-3f2e8d4b7a10"
+  }
+}

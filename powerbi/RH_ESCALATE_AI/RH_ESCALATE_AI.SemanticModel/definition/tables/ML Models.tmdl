@@ -1,0 +1,46 @@
+/// EXPERIMENTAL ML. Model dimension derived from the model names present in the ML outputs (model_comparison.csv plus the decision-rule evaluation rows of evaluation_metrics.csv).
+table 'ML Models'
+	lineageTag: c51b9b1c-d9b8-4f13-938f-bd2bd3010226
+
+	column 'Model Name'
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: c926b54a-6336-42f3-bd95-f5141e5880d8
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column Model
+		dataType: string
+		lineageTag: 3bbb8ca8-97f3-45be-98b9-32b0d94f1632
+		summarizeBy: none
+		sourceColumn: model_label
+
+	column 'Model Type'
+		dataType: string
+		lineageTag: c3099b0f-6ef9-4d0f-af25-2d2bb6927a06
+		summarizeBy: none
+		sourceColumn: model_type
+
+	column 'Is Selected Model'
+		dataType: boolean
+		lineageTag: d83fc1d9-19ac-451b-94d5-9c779b88f62d
+		summarizeBy: none
+		sourceColumn: is_selected_model
+
+	partition 'ML Models' = m
+		mode: import
+		source =
+				let
+					Comparison = Table.Distinct(Table.SelectColumns(LoadCsv("model_comparison.csv"), {"model_name", "model_label", "model_type", "is_selected_model"})),
+					MetricModels = Table.Distinct(Table.SelectColumns(LoadCsv("evaluation_metrics.csv"), {"model_name"})),
+					Missing = Table.SelectRows(MetricModels, each not List.Contains(Comparison[model_name], [model_name])),
+					MissingLabelled = Table.AddColumn(Table.AddColumn(Table.AddColumn(Missing,
+						"model_label", each Text.Proper(Text.Replace([model_name], "_", " ")), type text),
+						"model_type", each "decision-rule evaluation", type text),
+						"is_selected_model", each "False", type text),
+					Combined = Table.Combine({Comparison, MissingLabelled}),
+					Typed = Table.TransformColumnTypes(Combined, {{"model_name", type text}, {"model_label", type text}, {"model_type", type text}, {"is_selected_model", type logical}}, "en-US")
+				in
+					Typed
+

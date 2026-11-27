@@ -1,0 +1,56 @@
+relationship 'Operational Daily to Date'
+	fromColumn: 'Operational Daily'.Date
+	toColumn: Date.Date
+
+relationship 'Rule Triggers to Date'
+	fromColumn: 'Rule Triggers'.Date
+	toColumn: Date.Date
+
+relationship 'Rule Scenario Results to Date'
+	fromColumn: 'Rule Scenario Results'.Date
+	toColumn: Date.Date
+
+relationship 'Rule Triggers to Rule Definitions'
+	fromColumn: 'Rule Triggers'.'Rule ID'
+	toColumn: 'Rule Definitions'.'Rule ID'
+
+relationship 'ML Predictions to ML Models'
+	fromColumn: 'ML Predictions'.'Model Name'
+	toColumn: 'ML Models'.'Model Name'
+
+relationship 'ML Prediction Probabilities to ML Models'
+	fromColumn: 'ML Prediction Probabilities'.'Model Name'
+	toColumn: 'ML Models'.'Model Name'
+
+relationship 'ML Model Comparison to ML Models'
+	fromColumn: 'ML Model Comparison'.'Model Name'
+	toColumn: 'ML Models'.'Model Name'
+
+relationship 'ML Evaluation Metrics to ML Models'
+	fromColumn: 'ML Evaluation Metrics'.'Model Name'
+	toColumn: 'ML Models'.'Model Name'
+
+relationship 'ML Confusion Matrix to ML Models'
+	fromColumn: 'ML Confusion Matrix'.'Model Name'
+	toColumn: 'ML Models'.'Model Name'
+
+relationship 'ML Feature Importance to ML Models'
+	fromColumn: 'ML Feature Importance'.'Model Name'
+	toColumn: 'ML Models'.'Model Name'
+
+relationship 'ML SHAP Explanations to ML Models'
+	fromColumn: 'ML SHAP Explanations'.'Model Name'
+	toColumn: 'ML Models'.'Model Name'
+
+relationship 'ML Model Comparison to ML Dataset'
+	fromColumn: 'ML Model Comparison'.Dataset
+	toColumn: 'ML Dataset'.Dataset
+
+relationship 'ML Evaluation Metrics to ML Dataset'
+	fromColumn: 'ML Evaluation Metrics'.Dataset
+	toColumn: 'ML Dataset'.Dataset
+
+relationship 'ML Confusion Matrix to ML Dataset'
+	fromColumn: 'ML Confusion Matrix'.Dataset
+	toColumn: 'ML Dataset'.Dataset
+

@@ -1,0 +1,187 @@
+/// PRIMARY operational data. Cleaned daily sitrep records with derived indicators (one row per hospital and reporting date). Source: data/powerbi/operational_data.csv.
+table 'Operational Daily'
+	lineageTag: 01d9ac10-3ed5-45d9-8fa1-69485e4ad4b8
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 5e89acff-51da-4e45-8619-03bbc97ca12d
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hospital
+		dataType: string
+		lineageTag: 5c03387a-7cbe-4503-9372-00b3f3c9927d
+		summarizeBy: none
+		sourceColumn: hospital
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: 512f51cd-b056-4702-9397-531c8652f1dc
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: 'Day of Week'
+
+	column Month
+		dataType: string
+		lineageTag: f28d0b98-8d6a-4ede-a5f7-ac5e087f959a
+		summarizeBy: none
+		sourceColumn: month
+
+	column 'Day of Week'
+		dataType: int64
+		isHidden
+		lineageTag: 490f33cd-0f54-4a40-ad2f-591dc1293d8d
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column 'Weekend Flag'
+		dataType: int64
+		isHidden
+		lineageTag: b5553887-1a0d-40cd-8819-47b8449bbed1
+		summarizeBy: none
+		sourceColumn: weekend
+
+	column Attendances
+		dataType: int64
+		formatString: #,##0
+		lineageTag: b10d568f-386c-49a1-b6a3-0d5759d6a93f
+		summarizeBy: sum
+		sourceColumn: attendances
+
+	column 'Ambulance Arrivals'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e0872afb-046b-4a8e-bd37-3d53d9df12ff
+		summarizeBy: sum
+		sourceColumn: ambulance_arrivals
+
+	column Admissions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 7a96bc93-d14f-43da-9ca7-7ec3fd192f1e
+		summarizeBy: sum
+		sourceColumn: admissions
+
+	column 'Beds Open'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 733dffe0-ed97-4809-a0f3-2e060dab87e4
+		summarizeBy: none
+		sourceColumn: beds_open
+
+	column 'Beds Occupied'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f840c2da-dae5-47fe-b9fd-020c76575a4a
+		summarizeBy: none
+		sourceColumn: beds_occupied
+
+	column 'Bed Occupancy Rate'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 55a5977a-5d5c-40ce-be35-092d7c3298c8
+		summarizeBy: none
+		sourceColumn: bed_occupancy_rate
+
+	column 'Bed Headroom'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 59382518-f088-40db-adca-e5dc1372843a
+		summarizeBy: none
+		sourceColumn: bed_headroom
+
+	column 'Patients Waiting Over 4h'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 3034ce4b-e56f-4cfa-87c4-b306c5db6ac5
+		summarizeBy: none
+		sourceColumn: patients_waiting_over_4h
+
+	column 'Patients Waiting Over 12h'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: c795f02a-b4b4-4038-be8c-a5995f1f298e
+		summarizeBy: none
+		sourceColumn: patients_waiting_over_12h
+
+	column 'A&E Closure Flag'
+		dataType: int64
+		isHidden
+		lineageTag: 649e989a-e296-428b-9e59-f5889e4e1e13
+		summarizeBy: none
+		sourceColumn: closure_flag
+
+	column 'Recorded Escalation Level'
+		dataType: int64
+		lineageTag: 2f4e2a62-5de2-4036-a48c-ed60d5163b9c
+		summarizeBy: none
+		sourceColumn: escalation_level
+
+	column 'Admission Rate'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4197e2d3-4caf-4e87-a03d-6d2d0a84dad6
+		summarizeBy: none
+		sourceColumn: admission_rate
+
+	column 'Ambulance Share'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: f64f3af8-7059-4a9e-bed0-dfa86894ee87
+		summarizeBy: none
+		sourceColumn: ambulance_share
+
+	column '12h Share of 4h Waits'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 7ddf716c-6ef2-48d0-beea-f7e79ef0ce2f
+		summarizeBy: none
+		sourceColumn: wait_12h_share
+
+	column 'Attendances 7-Day Mean'
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 2c7a87e9-00ed-44af-b6cf-55ab59669574
+		summarizeBy: none
+		sourceColumn: attendances_7d_mean
+
+	column 'Occupancy 7-Day Mean'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9e89dfac-dd68-411b-a469-82527576ebf7
+		summarizeBy: none
+		sourceColumn: occupancy_7d_mean
+
+	column 'Next-Day Recorded Level'
+		dataType: int64
+		isHidden
+		lineageTag: 572759a2-cbb9-4231-ac30-1e6b3d5266ca
+		summarizeBy: none
+		sourceColumn: next_day_escalation
+
+	column 'Rule Escalation Level'
+		dataType: int64
+		lineageTag: ae37a25c-bf6e-42f4-851f-a35e40c6b66a
+		summarizeBy: none
+		sourceColumn: rule_escalation_level
+
+	column 'Chronological Period'
+		dataType: string
+		isHidden
+		lineageTag: e4c27598-ee30-4160-8e66-b566cf889769
+		summarizeBy: none
+		sourceColumn: period
+
+	partition 'Operational Daily' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("operational_data.csv"),
+					Typed = Table.TransformColumnTypes(Source, {{"date", type date}, {"hospital", type text}, {"day_name", type text}, {"month", type text}, {"day_of_week", Int64.Type}, {"weekend", Int64.Type}, {"attendances", Int64.Type}, {"ambulance_arrivals", Int64.Type}, {"admissions", Int64.Type}, {"beds_open", Int64.Type}, {"beds_occupied", Int64.Type}, {"bed_occupancy_rate", type number}, {"bed_headroom", Int64.Type}, {"patients_waiting_over_4h", Int64.Type}, {"patients_waiting_over_12h", Int64.Type}, {"closure_flag", Int64.Type}, {"escalation_level", Int64.Type}, {"admission_rate", type number}, {"ambulance_share", type number}, {"wait_12h_share", type number}, {"attendances_7d_mean", type number}, {"occupancy_7d_mean", type number}, {"next_day_escalation", Int64.Type}, {"rule_escalation_level", Int64.Type}, {"period", type text}}, "en-US")
+				in
+					Typed
+

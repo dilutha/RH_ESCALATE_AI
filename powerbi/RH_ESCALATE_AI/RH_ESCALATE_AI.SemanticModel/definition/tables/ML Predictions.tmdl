@@ -1,0 +1,116 @@
+/// EXPERIMENTAL ML - NOT APPROVED FOR OPERATIONAL DECISIONS. Out-of-sample next-day predictions per candidate model. Prediction Date = day t (inputs), Target Date = day t+1 (forecast). Not related to the operational Date table by design. Source: data/powerbi/predictions.csv.
+table 'ML Predictions'
+	lineageTag: ddfd15a7-592a-4fb9-a2b2-9c47da93a959
+
+	column 'Prediction Date (t)'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 73ed8260-606a-42ef-8df2-60b0008929a5
+		summarizeBy: none
+		sourceColumn: prediction_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Target Date (t+1)'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 84fe5bda-ec50-4e4e-87c8-ad5b26f01f22
+		summarizeBy: none
+		sourceColumn: target_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hospital
+		dataType: string
+		isHidden
+		lineageTag: e726363b-612b-4f0f-a753-72e01c99a259
+		summarizeBy: none
+		sourceColumn: hospital
+
+	column Period
+		dataType: string
+		lineageTag: 324abb50-fcd7-454d-b85b-68aad50197cc
+		summarizeBy: none
+		sourceColumn: period
+
+	column 'Model Name'
+		dataType: string
+		isHidden
+		lineageTag: 99a78fe9-ec77-46a5-a0f1-8e6486da51d1
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column 'Model Label'
+		dataType: string
+		isHidden
+		lineageTag: 768996ed-5572-4d55-9b7f-969d71d63989
+		summarizeBy: none
+		sourceColumn: model_label
+
+	column 'Is Selected Model'
+		dataType: boolean
+		isHidden
+		lineageTag: 61498069-2e23-47be-9abf-1645aebe39c0
+		summarizeBy: none
+		sourceColumn: is_selected_model
+
+	column 'Model Fit Scope'
+		dataType: string
+		lineageTag: 287a5790-dd0a-4f0c-9646-bf881c76a30a
+		summarizeBy: none
+		sourceColumn: model_fit_scope
+
+	column 'Current Recorded Level (t)'
+		dataType: int64
+		lineageTag: bdc3e858-5a3a-482f-a454-35b6324bb4bd
+		summarizeBy: none
+		sourceColumn: current_escalation_level
+
+	column 'Actual Next-Day Level'
+		dataType: int64
+		lineageTag: 5dc38d5a-d790-48eb-8043-c3f16cbf6a55
+		summarizeBy: none
+		sourceColumn: actual_class
+
+	column 'Predicted Next-Day Level'
+		dataType: int64
+		lineageTag: 0d38a8c0-e58e-4a55-8b64-77fcb7cad0c3
+		summarizeBy: none
+		sourceColumn: predicted_class
+
+	column Confidence
+		dataType: double
+		formatString: 0.0%
+		lineageTag: bbf31d8e-6f10-4432-aff7-b76ce68f10dc
+		summarizeBy: none
+		sourceColumn: confidence
+
+	column 'Is Correct'
+		dataType: boolean
+		lineageTag: 469985f7-cb18-4424-a9b2-c8ec1c23ac4d
+		summarizeBy: none
+		sourceColumn: is_correct
+
+	column Component
+		dataType: string
+		isHidden
+		lineageTag: acdbcfe8-0ba2-4016-816d-b2bf03fee5f6
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'Operational Status'
+		dataType: string
+		isHidden
+		lineageTag: afa60041-addd-4d20-bd11-042ea1c61f9f
+		summarizeBy: none
+		sourceColumn: operational_status
+
+	partition 'ML Predictions' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("predictions.csv"),
+					Typed = Table.TransformColumnTypes(Source, {{"prediction_date", type date}, {"target_date", type date}, {"hospital", type text}, {"period", type text}, {"model_name", type text}, {"model_label", type text}, {"is_selected_model", type logical}, {"model_fit_scope", type text}, {"current_escalation_level", Int64.Type}, {"actual_class", Int64.Type}, {"predicted_class", Int64.Type}, {"confidence", type number}, {"is_correct", type logical}, {"component", type text}, {"operational_status", type text}}, "en-US")
+				in
+					Typed
+

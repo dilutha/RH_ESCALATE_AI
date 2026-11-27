@@ -1,0 +1,107 @@
+/// Calendar dimension covering the operational reporting period (derived from Operational Daily). Filters the operational and rule-engine fact tables only.
+table Date
+	lineageTag: f0abc8f3-dde0-4e2e-a99a-72c5f89d683c
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: 13ec339d-a92c-41fb-8ee8-3169c9065a75
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: e281cbee-e8dc-4d4d-92a4-3e3a29573fde
+		summarizeBy: none
+		sourceColumn: [Year]
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fba34b41-0889-417e-90b2-97606a056a1a
+		summarizeBy: none
+		sourceColumn: [Month Number]
+
+	column 'Year Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c189bd72-4463-44c2-ab07-f618827f432a
+		summarizeBy: none
+		sourceColumn: [Year Month Number]
+
+	column Month
+		dataType: string
+		lineageTag: ad3c11db-3f5e-4e79-af1d-6b76dd96bc7b
+		summarizeBy: none
+		sourceColumn: [Month]
+		sortByColumn: 'Year Month Number'
+
+	/// Monday of the ISO week containing the date.
+	column 'Week Start'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: b29c1ac1-b45f-473e-af2e-4a9871806a07
+		summarizeBy: none
+		sourceColumn: [Week Start]
+
+	column 'Day of Week Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 771370ca-417e-4118-a784-26fd86e4fec9
+		summarizeBy: none
+		sourceColumn: [Day of Week Number]
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: 3d30f494-0a4c-40f3-9d61-febdb8653bbf
+		summarizeBy: none
+		sourceColumn: [Day Name]
+		sortByColumn: 'Day of Week Number'
+
+	column 'Is Weekend'
+		dataType: boolean
+		lineageTag: 7ecba659-3fc7-4129-adf4-2b753deec575
+		summarizeBy: none
+		sourceColumn: [Is Weekend]
+
+	/// Calendar days before the latest operational reporting date (0 = latest available historical record).
+	column 'Days Before Latest Record'
+		dataType: int64
+		formatString: 0
+		lineageTag: 77589df4-a572-4150-98e4-73b38d860dc7
+		summarizeBy: none
+		sourceColumn: [Days Before Latest Record]
+
+	/// TRUE for the 14 most recent historical reporting dates.
+	column 'Is Last 14 Days'
+		dataType: boolean
+		lineageTag: 44f44e52-9837-4754-a9f8-f643cc752842
+		summarizeBy: none
+		sourceColumn: [Is Last 14 Days]
+
+	partition Date = calculated
+		mode: import
+		source =
+				VAR PeriodStart = MIN ( 'Operational Daily'[Date] )
+				VAR PeriodEnd = MAX ( 'Operational Daily'[Date] )
+				RETURN
+				    ADDCOLUMNS (
+				        CALENDAR ( PeriodStart, PeriodEnd ),
+				        "Year", YEAR ( [Date] ),
+				        "Month Number", MONTH ( [Date] ),
+				        "Year Month Number", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
+				        "Month", FORMAT ( [Date], "mmm yyyy" ),
+				        "Week Start", [Date] - WEEKDAY ( [Date], 2 ) + 1,
+				        "Day of Week Number", WEEKDAY ( [Date], 2 ),
+				        "Day Name", FORMAT ( [Date], "dddd" ),
+				        "Is Weekend", WEEKDAY ( [Date], 2 ) >= 6,
+				        "Days Before Latest Record", DATEDIFF ( [Date], PeriodEnd, DAY ),
+				        "Is Last 14 Days", DATEDIFF ( [Date], PeriodEnd, DAY ) < 14
+				    )
+

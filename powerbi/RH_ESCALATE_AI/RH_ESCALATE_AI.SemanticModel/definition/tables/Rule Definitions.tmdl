@@ -1,0 +1,90 @@
+/// PRIMARY DSS. Configured rule definitions R0-R3 with the historical occupancy interval supporting each threshold. Data-derived DSS guidance, not official Royal Hope Hospital policy. Source: data/powerbi/rule_thresholds.csv.
+table 'Rule Definitions'
+	lineageTag: 3069ca93-405f-45c4-b434-13abcef93060
+
+	column 'Rule ID'
+		dataType: string
+		lineageTag: e8fd2595-5d2c-4060-a1a7-274d3ab17405
+		summarizeBy: none
+		sourceColumn: rule_id
+
+	column 'Escalation Level'
+		dataType: int64
+		lineageTag: 3f8a569a-1276-47a3-a0b3-c0250ffe96db
+		summarizeBy: none
+		sourceColumn: escalation_level
+
+	column 'Advisory Status'
+		dataType: string
+		lineageTag: 00ffec1b-974d-45b2-a783-8c1597d8edd2
+		summarizeBy: none
+		sourceColumn: advisory_status
+
+	column Recommendation
+		dataType: string
+		lineageTag: 999e7dc4-9fe4-4966-be52-41a4c5368d7c
+		summarizeBy: none
+		sourceColumn: recommendation
+
+	column 'Lower Threshold (Exclusive)'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ded82a6b-bd05-4d2e-a678-ec2cec4e0ac4
+		summarizeBy: none
+		sourceColumn: lower_threshold_exclusive
+
+	column 'Upper Threshold (Inclusive)'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ea885d33-a4b4-42ef-b48e-da7ed92b866f
+		summarizeBy: none
+		sourceColumn: upper_threshold_inclusive
+
+	column Condition
+		dataType: string
+		lineageTag: b68c5f9a-22c3-48df-b28b-66b71383706e
+		summarizeBy: none
+		sourceColumn: condition
+
+	column 'Rule Source'
+		dataType: string
+		lineageTag: dc68cbff-52e2-4f02-9e30-bada40b18059
+		summarizeBy: none
+		sourceColumn: rule_source
+
+	column Component
+		dataType: string
+		isHidden
+		lineageTag: f9a724c7-9911-4a6d-8eea-f9d749d706bb
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'Historical Interval Low'
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 8d14d84e-b47c-458f-95db-846cde50d225
+		summarizeBy: none
+		sourceColumn: historical_interval_low
+
+	column 'Historical Interval High'
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 17b3f703-8623-4ca6-a617-f9f8f6f96343
+		summarizeBy: none
+		sourceColumn: historical_interval_high
+
+	column 'Consistent With History'
+		dataType: string
+		lineageTag: de8898c6-5ffa-4aa7-89ec-08a0c7717414
+		summarizeBy: none
+		sourceColumn: threshold_consistent_with_history
+
+	partition 'Rule Definitions' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("rule_thresholds.csv"),
+					Typed = Table.TransformColumnTypes(Source, {{"rule_id", type text}, {"escalation_level", Int64.Type}, {"advisory_status", type text}, {"recommendation", type text}, {"lower_threshold_exclusive", type number}, {"upper_threshold_inclusive", type number}, {"condition", type text}, {"rule_source", type text}, {"component", type text}, {"historical_interval_low", type number}, {"historical_interval_high", type number}, {"threshold_consistent_with_history", type text}}, "en-US")
+				in
+					Typed
+

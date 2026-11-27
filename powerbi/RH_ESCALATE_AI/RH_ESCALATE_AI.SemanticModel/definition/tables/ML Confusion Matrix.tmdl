@@ -1,0 +1,73 @@
+/// EXPERIMENTAL ML - NOT APPROVED FOR OPERATIONAL DECISIONS. Precomputed confusion matrices (actual x predicted next-day level) per model and dataset. Source: data/powerbi/confusion_matrix.csv.
+table 'ML Confusion Matrix'
+	lineageTag: 0aaadff1-3c3f-4d6b-ae33-b16f51d4e7b1
+
+	column 'Actual Level'
+		dataType: int64
+		lineageTag: e6647b1e-295c-46bb-b0e7-7cda28befc3e
+		summarizeBy: none
+		sourceColumn: actual_class
+
+	column 'Predicted Level'
+		dataType: int64
+		lineageTag: d56d3e7f-ce42-4d38-b012-de336d5dc614
+		summarizeBy: none
+		sourceColumn: predicted_class
+
+	column Count
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 88a7404d-292c-4933-8958-b691b0be2677
+		summarizeBy: sum
+		sourceColumn: count
+
+	column 'Model Name'
+		dataType: string
+		isHidden
+		lineageTag: 9080dc0b-4707-4be9-b586-0c0fe7a0b975
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column Dataset
+		dataType: string
+		isHidden
+		lineageTag: 534258f6-7db2-4d66-b217-fd2e3ae955f6
+		summarizeBy: none
+		sourceColumn: dataset
+
+	column 'Model Label'
+		dataType: string
+		isHidden
+		lineageTag: fe252ac3-f568-4fba-8611-bd791391ce79
+		summarizeBy: none
+		sourceColumn: model_label
+
+	column 'Is Selected Model'
+		dataType: boolean
+		lineageTag: d8564c4b-5251-4aec-98ea-9b6532d0e9ae
+		summarizeBy: none
+		sourceColumn: is_selected_model
+
+	column Component
+		dataType: string
+		isHidden
+		lineageTag: 7a54c7ff-9d26-4635-b6de-0adf4c0efa1f
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'Operational Status'
+		dataType: string
+		isHidden
+		lineageTag: c9494973-e495-4552-ba83-40cf78c78dd8
+		summarizeBy: none
+		sourceColumn: operational_status
+
+	partition 'ML Confusion Matrix' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("confusion_matrix.csv"),
+					Typed = Table.TransformColumnTypes(Source, {{"actual_class", Int64.Type}, {"predicted_class", Int64.Type}, {"count", Int64.Type}, {"model_name", type text}, {"dataset", type text}, {"model_label", type text}, {"is_selected_model", type logical}, {"component", type text}, {"operational_status", type text}}, "en-US")
+				in
+					Typed
+

@@ -1,0 +1,145 @@
+/// EXPERIMENTAL ML governance record read from models/model_metadata.json (selected model, permutation test, skill criteria, approval status). Single row.
+table 'ML Governance'
+	lineageTag: 525909f9-42c3-40e9-a74f-d835011a0ed8
+
+	column 'Selected Model'
+		dataType: string
+		lineageTag: 870772a7-f6e1-46a2-9567-62c71c129860
+		summarizeBy: none
+		sourceColumn: selected_model
+
+	column 'Best Candidate by Training CV'
+		dataType: string
+		lineageTag: 5c043ea0-fb9d-4b91-a114-22008d9d824d
+		summarizeBy: none
+		sourceColumn: best_candidate_by_training_cv
+
+	column 'Test Permutation p-value'
+		dataType: double
+		formatString: 0.000
+		lineageTag: bfe27aa8-1e39-4fde-bf13-823344c1b7a1
+		summarizeBy: none
+		sourceColumn: test_permutation_p_value
+
+	column 'Predictive Skill Demonstrated'
+		dataType: boolean
+		lineageTag: 9f74f535-66e2-4a78-bcda-888c84919281
+		summarizeBy: none
+		sourceColumn: predictive_skill_demonstrated
+
+	column 'Approved for Operational Use'
+		dataType: boolean
+		lineageTag: 6e04dff5-11cb-4187-83b8-60aec7149e1c
+		summarizeBy: none
+		sourceColumn: approved_for_operational_use
+
+	column 'Operational Status'
+		dataType: string
+		lineageTag: 1ec48ff7-d712-4c9b-99bb-37584e1e4aa0
+		summarizeBy: none
+		sourceColumn: operational_status
+
+	column 'Approval Rationale'
+		dataType: string
+		lineageTag: 59b20fc0-a21a-4817-809d-ebf69a335064
+		summarizeBy: none
+		sourceColumn: approval_rationale
+
+	column 'Criterion: Test Macro-F1 Permutation p < 0.05'
+		dataType: boolean
+		lineageTag: a6915c37-f791-4372-a87e-3d251374110b
+		summarizeBy: none
+		sourceColumn: crit_permutation
+
+	column 'Criterion: Validation Balanced Accuracy Above Best Baseline'
+		dataType: boolean
+		lineageTag: f231ebfb-666a-41fe-8d66-b828c84f7729
+		summarizeBy: none
+		sourceColumn: crit_validation_bacc
+
+	column 'Criterion: Test Balanced Accuracy Above Best Baseline'
+		dataType: boolean
+		lineageTag: 5e1ddd8b-a02e-49af-971b-b62c94bc70ba
+		summarizeBy: none
+		sourceColumn: crit_test_bacc
+
+	column 'Criterion: Selection Consistent Between CV and Validation'
+		dataType: boolean
+		lineageTag: 28a35c41-a9a2-45d1-a5d9-a9bd5dbab00c
+		summarizeBy: none
+		sourceColumn: crit_selection_consistent
+
+	column 'Selection Metric'
+		dataType: string
+		lineageTag: 5d58a7d6-7e71-477d-82be-fc51d1b0a829
+		summarizeBy: none
+		sourceColumn: selection_metric
+
+	column 'Best Baseline'
+		dataType: string
+		lineageTag: 2e96114b-5529-4a75-8380-b0aa7d7dd01f
+		summarizeBy: none
+		sourceColumn: best_baseline
+
+	column 'Training Period'
+		dataType: string
+		lineageTag: c9d7bbed-97df-4805-8a51-273761607d84
+		summarizeBy: none
+		sourceColumn: training_period
+
+	column 'Validation Period'
+		dataType: string
+		lineageTag: 7aac1af9-7353-4b2e-999c-c3a2867e0554
+		summarizeBy: none
+		sourceColumn: validation_period
+
+	column 'Test Period'
+		dataType: string
+		lineageTag: 1a53d912-a818-4ac6-8319-f793083140bc
+		summarizeBy: none
+		sourceColumn: test_period
+
+	column 'Model Version'
+		dataType: string
+		lineageTag: 52118f23-78d9-413e-9082-a7981c7d2919
+		summarizeBy: none
+		sourceColumn: model_version
+
+	partition 'ML Governance' = m
+		mode: import
+		source =
+				let
+					Meta = Json.Document(File.Contents(ProjectRoot & "models\model_metadata.json")),
+					Gov = Record.FieldOrDefault(Meta, "ml_governance", []),
+					Crit = Record.FieldOrDefault(Gov, "skill_criteria", []),
+					Sel = Record.FieldOrDefault(Meta, "selection", []),
+					Range = (r) => let v = Record.FieldOrDefault(Meta, r, null) in if v = null then null else Text.Combine(List.Transform(v, Text.From), " to "),
+					Result = #table(
+						type table [selected_model = text, best_candidate_by_training_cv = text, test_permutation_p_value = number,
+							predictive_skill_demonstrated = logical, approved_for_operational_use = logical, operational_status = text,
+							approval_rationale = text, crit_permutation = logical, crit_validation_bacc = logical, crit_test_bacc = logical,
+							crit_selection_consistent = logical, selection_metric = text, best_baseline = text, training_period = text,
+							validation_period = text, test_period = text, model_version = text],
+						{{
+							Record.FieldOrDefault(Meta, "selected_model", null),
+							Record.FieldOrDefault(Gov, "best_candidate_by_training_cv", null),
+							Record.FieldOrDefault(Gov, "test_permutation_p_value", null),
+							Record.FieldOrDefault(Gov, "predictive_skill_demonstrated", null),
+							Record.FieldOrDefault(Gov, "approved_for_operational_use", null),
+							Record.FieldOrDefault(Gov, "operational_status", null),
+							Record.FieldOrDefault(Gov, "approval_rationale", null),
+							Record.FieldOrDefault(Crit, "test_macro_f1_permutation_p_below_0.05", null),
+							Record.FieldOrDefault(Crit, "validation_balanced_accuracy_above_best_baseline", null),
+							Record.FieldOrDefault(Crit, "test_balanced_accuracy_above_best_baseline", null),
+							Record.FieldOrDefault(Crit, "selection_consistent_between_cv_and_validation", null),
+							Record.FieldOrDefault(Sel, "selection_metric", null),
+							Record.FieldOrDefault(Sel, "best_baseline", null),
+							Range("training_date_range"),
+							Range("validation_date_range"),
+							Range("test_date_range"),
+							Record.FieldOrDefault(Meta, "model_version", null)
+						}}
+					)
+				in
+					Result
+

@@ -1,0 +1,37 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBIDesktopVersion = 2.146.1254.0 (25.08)+791a7518fadc83da883d79322a2658aff57c8db3
+
+annotation PBI_QueryOrder = ["Operational Daily","Rule Triggers","Rule Definitions","Rule Scenario Results","Rule Evaluation","ML Predictions","ML Prediction Probabilities","ML Model Comparison","ML Evaluation Metrics","ML Confusion Matrix","ML Feature Importance","ML SHAP Explanations","ML Scenario Summary","ML Models","ML Dataset","ML Governance","ProjectRoot","LoadCsv"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Date
+ref table 'Operational Daily'
+ref table 'Rule Triggers'
+ref table 'Rule Definitions'
+ref table 'Rule Scenario Results'
+ref table 'Rule Evaluation'
+ref table 'ML Predictions'
+ref table 'ML Prediction Probabilities'
+ref table 'ML Model Comparison'
+ref table 'ML Evaluation Metrics'
+ref table 'ML Confusion Matrix'
+ref table 'ML Feature Importance'
+ref table 'ML SHAP Explanations'
+ref table 'ML Scenario Summary'
+ref table 'ML Models'
+ref table 'ML Dataset'
+ref table 'ML Governance'
+ref table _Measures
+
+ref cultureInfo en-US
+

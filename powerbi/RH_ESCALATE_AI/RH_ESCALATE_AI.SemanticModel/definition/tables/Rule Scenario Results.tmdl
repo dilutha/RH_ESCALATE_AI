@@ -1,0 +1,204 @@
+/// PRIMARY DSS. Hypothetical occupancy / capacity stress tests of the occupancy rule (one row per scenario and day). Not a forecast or causal estimate. Source: data/powerbi/rule_scenario_results.csv.
+table 'Rule Scenario Results'
+	lineageTag: 5fea97c2-b60b-42fc-91e1-781616a8788f
+
+	column 'Scenario ID'
+		dataType: string
+		lineageTag: a8c9a04c-a6e9-4486-a7d3-c731360965fa
+		summarizeBy: none
+		sourceColumn: scenario_id
+
+	column 'Scenario Group'
+		dataType: string
+		lineageTag: 2b24db57-62db-4a25-88b0-738ad0b3a661
+		summarizeBy: none
+		sourceColumn: scenario_group
+
+	column Scenario
+		dataType: string
+		lineageTag: ca3b9eef-7cc1-41e0-9d51-4b579b9802c7
+		summarizeBy: none
+		sourceColumn: scenario_name
+		sortByColumn: 'Scenario Order'
+
+	column 'Occupancy Increase (pp)'
+		dataType: int64
+		lineageTag: 87521938-63fc-43ff-a051-f342627fb8e6
+		summarizeBy: none
+		sourceColumn: occupancy_increase_pp
+
+	column 'Capacity Reduction (%)'
+		dataType: int64
+		lineageTag: 6bbf4fc6-cd37-433c-b2ef-0e3a7c063d66
+		summarizeBy: none
+		sourceColumn: capacity_reduction_pct
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: a1f6538d-67f2-40ca-b836-38659dbecdd2
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hospital
+		dataType: string
+		isHidden
+		lineageTag: b3003494-da17-4399-8605-17ecae39142c
+		summarizeBy: none
+		sourceColumn: hospital
+
+	column 'Original Beds Occupied'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: aa154a4d-f0b5-41a5-b53a-5bd3577b20d6
+		summarizeBy: none
+		sourceColumn: original_beds_occupied
+
+	column 'Original Beds Open'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: ef926eab-96c0-4d5e-adb2-c87cd50eff10
+		summarizeBy: none
+		sourceColumn: original_beds_open
+
+	column 'Original Occupancy'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: f9407fd1-6fc5-477b-b88b-dc9ba53e783d
+		summarizeBy: none
+		sourceColumn: original_occupancy
+
+	column 'Scenario Beds Occupied'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e3834f8b-1355-4f40-b57a-49b2756c7864
+		summarizeBy: none
+		sourceColumn: scenario_beds_occupied
+
+	column 'Scenario Beds Open'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: c5214db3-b7aa-4415-a97f-91b65757f498
+		summarizeBy: none
+		sourceColumn: scenario_beds_open
+
+	column 'Scenario Occupancy'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 84fb467d-90e6-44b3-8d46-41354ba0fff5
+		summarizeBy: none
+		sourceColumn: scenario_occupancy
+
+	column 'Capacity Shortfall Beds'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: c2980272-f4a4-43d2-8956-d9f222b55cb2
+		summarizeBy: sum
+		sourceColumn: capacity_shortfall_beds
+
+	column 'Original Recorded Level'
+		dataType: int64
+		lineageTag: 6888fc73-938a-4659-9210-6acb25b00225
+		summarizeBy: none
+		sourceColumn: original_recorded_escalation_level
+
+	column 'Original Rule Level'
+		dataType: int64
+		lineageTag: 142d167e-57eb-4c14-9d49-6096708a57cc
+		summarizeBy: none
+		sourceColumn: original_rule_escalation_level
+
+	column 'Scenario Rule Level'
+		dataType: int64
+		lineageTag: 118259c7-0e04-44f3-aa7d-4e8bd3ebc73e
+		summarizeBy: none
+		sourceColumn: scenario_rule_escalation_level
+
+	column 'Scenario Rule ID'
+		dataType: string
+		lineageTag: 067bcbbd-5b8d-4a84-a1f5-0306c70d4102
+		summarizeBy: none
+		sourceColumn: scenario_rule_id
+
+	column 'Scenario Threshold Applied'
+		dataType: string
+		lineageTag: 06a760dc-8593-46f0-8ef4-f5a394b98003
+		summarizeBy: none
+		sourceColumn: scenario_threshold_applied
+
+	column 'Scenario Advisory Status'
+		dataType: string
+		lineageTag: cc03d433-4eb7-4cc8-a2af-c5a616a03147
+		summarizeBy: none
+		sourceColumn: scenario_advisory_status
+
+	column 'Scenario Recommendation'
+		dataType: string
+		lineageTag: af066ac0-8242-4abf-9365-fbb823090e37
+		summarizeBy: none
+		sourceColumn: scenario_recommendation
+
+	column 'Scenario Data Quality Status'
+		dataType: string
+		lineageTag: 4dad928f-abc8-4294-a660-1e13f95df426
+		summarizeBy: none
+		sourceColumn: scenario_data_quality_status
+
+	column 'Level Change'
+		dataType: int64
+		lineageTag: d55b885d-cfd3-42c6-ab04-ebc5ada62fd1
+		summarizeBy: none
+		sourceColumn: level_change
+
+	column 'Rule Transition'
+		dataType: string
+		lineageTag: 6d6f6add-d183-40ab-a807-e01709906be9
+		summarizeBy: none
+		sourceColumn: rule_transition
+
+	column 'Escalated vs Original'
+		dataType: boolean
+		lineageTag: 0112d8ff-9630-4c90-a3c7-fc4eaa1dfe6e
+		summarizeBy: none
+		sourceColumn: escalated
+
+	column 'Scenario Type'
+		dataType: string
+		lineageTag: f924215e-c392-4a25-93bf-c7a4b6132a0a
+		summarizeBy: none
+		sourceColumn: scenario_type
+
+	column Assumptions
+		dataType: string
+		lineageTag: a742fb00-03fb-493d-bf88-7043d0be2642
+		summarizeBy: none
+		sourceColumn: assumptions
+
+	column Component
+		dataType: string
+		isHidden
+		lineageTag: 0d6083e7-2a78-4af6-a8c0-ace7da4a2731
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'Scenario Order'
+		dataType: int64
+		isHidden
+		lineageTag: ab6f0060-fe6d-40a2-98f9-45be626530f5
+		summarizeBy: none
+		sourceColumn: scenario_order
+
+	partition 'Rule Scenario Results' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("rule_scenario_results.csv"),
+					Typed = Table.TransformColumnTypes(Source, {{"scenario_id", type text}, {"scenario_group", type text}, {"scenario_name", type text}, {"occupancy_increase_pp", Int64.Type}, {"capacity_reduction_pct", Int64.Type}, {"date", type date}, {"hospital", type text}, {"original_beds_occupied", Int64.Type}, {"original_beds_open", Int64.Type}, {"original_occupancy", type number}, {"scenario_beds_occupied", Int64.Type}, {"scenario_beds_open", Int64.Type}, {"scenario_occupancy", type number}, {"capacity_shortfall_beds", Int64.Type}, {"original_recorded_escalation_level", Int64.Type}, {"original_rule_escalation_level", Int64.Type}, {"scenario_rule_escalation_level", Int64.Type}, {"scenario_rule_id", type text}, {"scenario_threshold_applied", type text}, {"scenario_advisory_status", type text}, {"scenario_recommendation", type text}, {"scenario_data_quality_status", type text}, {"level_change", Int64.Type}, {"rule_transition", type text}, {"escalated", type logical}, {"scenario_type", type text}, {"assumptions", type text}, {"component", type text}}, "en-US"),
+					ScenarioIds = List.Sort(List.Distinct(Typed[scenario_id])),
+					WithOrder = Table.AddColumn(Typed, "scenario_order", each List.PositionOf(ScenarioIds, [scenario_id]) + 1, Int64.Type)
+				in
+					WithOrder
+

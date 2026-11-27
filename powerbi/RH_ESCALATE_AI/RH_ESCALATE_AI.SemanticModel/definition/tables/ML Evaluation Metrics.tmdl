@@ -1,0 +1,60 @@
+/// EXPERIMENTAL ML - NOT APPROVED FOR OPERATIONAL DECISIONS. Long format: every precomputed metric by model, dataset and (where applicable) escalation class. Source: data/powerbi/evaluation_metrics.csv.
+table 'ML Evaluation Metrics'
+	lineageTag: d66c2787-0f76-4ff7-9d92-a082b704a195
+
+	column 'Model Name'
+		dataType: string
+		isHidden
+		lineageTag: 34bae6df-c271-48ee-b7a4-55fa94898782
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column Dataset
+		dataType: string
+		isHidden
+		lineageTag: ac9602de-5bee-45cc-9600-419803ba3510
+		summarizeBy: none
+		sourceColumn: dataset
+
+	column 'Escalation Class'
+		dataType: int64
+		lineageTag: 0bf393d1-ebf0-446c-83fa-39597017c2ed
+		summarizeBy: none
+		sourceColumn: escalation_class
+
+	column Metric
+		dataType: string
+		lineageTag: fbe5dc03-6da7-4058-a246-7e241a4eec4a
+		summarizeBy: none
+		sourceColumn: metric
+
+	column Value
+		dataType: double
+		formatString: 0.000
+		lineageTag: 4f960b7a-1bba-4825-a7a7-569292fd8969
+		summarizeBy: none
+		sourceColumn: value
+
+	column Component
+		dataType: string
+		isHidden
+		lineageTag: 6f357798-9606-426d-b86f-6487e55dc0d3
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'Operational Status'
+		dataType: string
+		isHidden
+		lineageTag: 9ca80071-adca-44c7-a8a4-c4fccf3800d0
+		summarizeBy: none
+		sourceColumn: operational_status
+
+	partition 'ML Evaluation Metrics' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("evaluation_metrics.csv"),
+					Typed = Table.TransformColumnTypes(Source, {{"model_name", type text}, {"dataset", type text}, {"escalation_class", Int64.Type}, {"metric", type text}, {"value", type number}, {"component", type text}, {"operational_status", type text}}, "en-US")
+				in
+					Typed
+

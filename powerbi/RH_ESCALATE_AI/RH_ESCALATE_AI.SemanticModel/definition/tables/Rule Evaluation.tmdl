@@ -1,0 +1,80 @@
+/// PRIMARY DSS. Long-format operational evaluation of the rule: level distribution, alert burden, threshold / occupancy / capacity sensitivity, margins and scenario summary. Values are stored in the unit given by Unit (percentages already 0-100). Source: data/powerbi/rule_evaluation_summary.csv.
+table 'Rule Evaluation'
+	lineageTag: a6774ca4-1bc3-4ccf-943f-f71b280232ec
+
+	column 'Evaluation Area'
+		dataType: string
+		lineageTag: c15a926f-40fe-4827-9d5e-ded7eee5db56
+		summarizeBy: none
+		sourceColumn: evaluation_area
+
+	column 'Evaluation Measure'
+		dataType: string
+		lineageTag: 4edad5ae-f899-404c-8ab6-aa281ccbceb6
+		summarizeBy: none
+		sourceColumn: measure
+
+	column Variant
+		dataType: string
+		lineageTag: 93be4cb4-ac22-4c1f-a309-e62590dbd016
+		summarizeBy: none
+		sourceColumn: variant
+		sortByColumn: 'Variant Order'
+
+	column 'Escalation Level'
+		dataType: int64
+		lineageTag: 46fcd19f-d28f-4d8d-90a2-145bcd7fbced
+		summarizeBy: none
+		sourceColumn: escalation_level
+
+	column Value
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c50a6a37-6b11-4c4e-8cf5-95ddd40f7f83
+		summarizeBy: none
+		sourceColumn: value
+
+	column Unit
+		dataType: string
+		lineageTag: f9ab2a73-b54f-4449-8dd0-6d395e2666e2
+		summarizeBy: none
+		sourceColumn: unit
+
+	column Note
+		dataType: string
+		lineageTag: cba22702-bdb0-491b-8b19-d043b89ce814
+		summarizeBy: none
+		sourceColumn: note
+
+	column Component
+		dataType: string
+		isHidden
+		lineageTag: 72da668c-2732-424d-8d2a-561a9a2d34ff
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'Variant Order'
+		dataType: int64
+		isHidden
+		lineageTag: 873e4084-fa3f-4914-8933-02b78fe4d67d
+		summarizeBy: none
+		sourceColumn: variant_order
+
+	partition 'Rule Evaluation' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("rule_evaluation_summary.csv"),
+					Typed = Table.TransformColumnTypes(Source, {{"evaluation_area", type text}, {"measure", type text}, {"variant", type text}, {"escalation_level", Int64.Type}, {"value", type number}, {"unit", type text}, {"note", type text}, {"component", type text}}, "en-US"),
+					ScenarioVariants = List.Sort(List.Distinct(Table.SelectRows(Typed, each [evaluation_area] = "scenario_summary")[variant])),
+					WithOrder = Table.AddColumn(Typed, "variant_order", each
+						let v = [variant] in
+						if v = null then 0
+						else if Text.StartsWith(v, "capacity -") then (try Number.From(Text.BetweenDelimiters(v, "-", " ")) otherwise 0)
+						else if Text.StartsWith(v, "thresholds ") or Text.StartsWith(v, "occupancy ") then (try Number.From(Text.Replace(Text.BetweenDelimiters(v, " ", " "), "+", "")) otherwise 0)
+						else if Text.Length(v) = 7 and Text.Middle(v, 4, 1) = "-" then (try Number.From(Text.Remove(v, "-")) otherwise 0)
+						else List.PositionOf(ScenarioVariants, v) + 1,
+						Int64.Type)
+				in
+					WithOrder
+
